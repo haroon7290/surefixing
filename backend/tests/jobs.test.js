@@ -339,6 +339,11 @@ describe('the same job posted again and again', () => {
   beforeAll(() => Object.assign(config.jobLimits, { maxOpen: 5, burstMax: 3, burstMinutes: 10, duplicateSimilarity: 0.8 }));
   afterAll(() => Object.assign(config.jobLimits, saved));
 
+  // Moves a client's jobs an hour into the past (Mongoose keeps createdAt
+  // read-only, so this goes straight to the collection).
+  const olderPosts = (client) =>
+    Job.collection.updateMany({ client: new Job.base.Types.ObjectId(client.id) }, { $set: { createdAt: new Date(Date.now() - 3600 * 1000) } });
+
   const sink = { title: 'Kitchen tap leaking', description: 'Water is leaking from the kitchen tap all night.', category: 'plumbing' };
 
   test('a job that is still open cannot be posted again, even reworded', async () => {
@@ -356,7 +361,7 @@ describe('the same job posted again and again', () => {
     // A different problem is fine, and so is the same one once the old job is closed.
     await client.api('post', '/api/jobs').send({ title: 'Ceiling fan not working', description: 'The bedroom fan makes noise and runs slowly.', category: 'electrical' }).expect(201);
     await client.api('post', `/api/jobs/${first._id}/cancel`).send({ reason: 'Posted by mistake' }).expect(200);
-    await Job.updateMany({ client: client.id }, { $set: { createdAt: new Date(Date.now() - 3600 * 1000) } });
+    await olderPosts(client);
     await client.api('post', '/api/jobs').send(sink).expect(201);
   });
 
@@ -369,10 +374,10 @@ describe('the same job posted again and again', () => {
     expect(fast.body.code).toBe('posting_too_fast');
 
     // Ten minutes later two more go through, then the open-job limit stops the sixth.
-    await Job.updateMany({ client: client.id }, { $set: { createdAt: new Date(Date.now() - 3600 * 1000) } });
+    await olderPosts(client);
     await client.api('post', '/api/jobs').send(job(3)).expect(201);
     await client.api('post', '/api/jobs').send(job(4)).expect(201);
-    await Job.updateMany({ client: client.id }, { $set: { createdAt: new Date(Date.now() - 3600 * 1000) } });
+    await olderPosts(client);
     const sixth = await client.api('post', '/api/jobs').send(job(5));
     expect(sixth.status).toBe(409);
     expect(sixth.body.code).toBe('too_many_open_jobs');
