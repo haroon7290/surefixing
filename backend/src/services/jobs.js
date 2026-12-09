@@ -7,7 +7,9 @@ const config = require('../config');
 const { notify } = require('../utils/notify');
 const realtime = require('../utils/realtime');
 const { JOB_STAGES } = require('../config/catalog');
-const { badRequest, sameId } = require('../utils/http');
+const { badRequest, sameId, HttpError } = require('../utils/http');
+const Job = require('../models/Job');
+const { tokenize } = require('./scoring');
 
 const HOUR_MS = 3600 * 1000;
 
@@ -187,4 +189,69 @@ function announce(job) {
   });
 }
 
-module.exports = { BEFORE_WORK, STAGE_LABEL, autoCompleteAt, hire, advance, complete, cancel, withdraw, isOpenMarketJob, announce };
+// ------------------------------------------------------------ duplicates
+
+const OPEN_STATUSES = ['pending', 'in_progress'];
+
+// How alike two job texts are (0–1): the share of words they have in
+// common, after the same clean-up the AI uses (case, punctuation, filler
+// words and word endings ignored), so "Tap is leaking!!" matches "tap leaks".
+function similarity(a, b) {
+  const A = new Set(tokenize(a));
+  const B = new Set(tokenize(b));
+  if (!A.size || !B.size) return String(a).trim().toLowerCase() === String(b).trim().toLowerCase() ? 1 : 0;
+  let shared = 0;
+  for (const word of A) if (B.has(word)) shared += 1;
+  return shared / (A.size + B.size - shared);
+}
+
+function limitError(status, code, message, details) {
+  const err = new HttpError(status, message);
+  err.code = code;
+  if (details) err.details = details;
+  return err;
+}
+
+// Before a client posts a job: refuses the same job while it is still open,
+// more than a few open jobs at once, and a burst of posts in a few minutes.
+// The same job may be posted again once the old one is completed or cancelled.
+async function checkNewJob(clientId, { title, description }) {
+  const limits = config.jobLimits;
+  const open = await Job.find({ client: clientId, status: { $in: OPEN_STATUSES } })
+    .select('title description number')
+    .sort({ createdAt: -1 });
+
+  const text = `${title} ${description}`;
+  const same = open.find((j) => similarity(`${j.title} ${j.description}`, text) >= limits.duplicateSimilarity);
+  if (same) {
+    const ref = same.number ? `SF-${same.number}` : `"${same.title}"`;
+    throw limitError(409, 'duplicate_job', `You already posted this job (${ref}). Open it to see its quotes, or cancel it before posting it again.`, {
+      jobId: same._id,
+      number: same.number || null,
+      title: same.title
+    });
+  }
+  if (open.length >= limits.maxOpen) {
+    throw limitError(409, 'too_many_open_jobs', `You have ${open.length} open jobs. Finish or cancel one before posting another.`, { open: open.length, max: limits.maxOpen });
+  }
+  const since = new Date(Date.now() - limits.burstMinutes * 60 * 1000);
+  const recent = await Job.countDocuments({ client: clientId, createdAt: { $gte: since } });
+  if (recent >= limits.burstMax) {
+    throw limitError(429, 'posting_too_fast', `You posted ${recent} jobs in the last ${limits.burstMinutes} minutes. Please wait a little before posting another.`);
+  }
+}
+
+module.exports = {
+  BEFORE_WORK,
+  STAGE_LABEL,
+  autoCompleteAt,
+  hire,
+  advance,
+  complete,
+  cancel,
+  withdraw,
+  isOpenMarketJob,
+  announce,
+  similarity,
+  checkNewJob
+};

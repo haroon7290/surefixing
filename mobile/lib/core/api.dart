@@ -34,6 +34,9 @@ class ApiError implements Exception {
   bool get isNetwork => status == 0;
   bool get insufficientFunds => code == 'insufficient_funds';
 
+  /// Posting a job that is already open (details: jobId, number, title).
+  bool get duplicateJob => code == 'duplicate_job';
+
   @override
   String toString() => message;
 }

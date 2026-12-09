@@ -39,6 +39,13 @@ const config = {
   // After a technician marks a job done, the client has this long to confirm
   // before the technician may close it themselves.
   autoConfirmHours: num(process.env.AUTO_CONFIRM_HOURS, 72),
+  // Stops the same job being posted again and again.
+  jobLimits: {
+    maxOpen: num(process.env.JOB_MAX_OPEN, 5), // open (pending or in progress) jobs per client
+    burstMax: num(process.env.JOB_BURST_MAX, 3), // new jobs per client ...
+    burstMinutes: num(process.env.JOB_BURST_MINUTES, 10), // ... within this many minutes
+    duplicateSimilarity: num(process.env.JOB_DUPLICATE_SIMILARITY, 0.8) // share of the same words
+  },
   // Wallet: money comes in by deposits to the company's accounts and goes
   // out by withdrawals, each checked and approved by an admin.
   wallet: {

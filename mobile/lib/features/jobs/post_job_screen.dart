@@ -132,6 +132,27 @@ class _PostJobScreenState extends State<PostJobScreen> {
       if (mounted) {
         Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => JobDetailScreen(jobId: job.id), settings: RouteSettings(name: '/jobs/${job.id}')));
       }
+    } on ApiError catch (e) {
+      if (mounted) setState(() => _busy = false);
+      if (e.duplicateJob && mounted) {
+        // Same job still open: offer it instead of a second copy.
+        final number = integer(e.details['number']);
+        final open = await confirm(
+          context,
+          title: 'You already posted this job',
+          message: '${number > 0 ? 'SF-$number' : 'It'} is still open, so posting it again would only make a copy. '
+              'Open it to see its quotes, or cancel it first if you want to post it again.',
+          confirmLabel: 'Open the job',
+          cancelLabel: 'Not now',
+          icon: AppIcons.jobs,
+        );
+        final id = str(e.details['jobId']);
+        if (open && id.isNotEmpty && mounted) {
+          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => JobDetailScreen(jobId: id), settings: RouteSettings(name: '/jobs/$id')));
+        }
+        return;
+      }
+      toastError(e);
     } catch (e) {
       toastError(e);
       if (mounted) setState(() => _busy = false);
