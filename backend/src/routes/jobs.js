@@ -17,6 +17,9 @@ const { escapeRegex, paginate, setTotal, sameId, badRequest, forbidden, notFound
 
 const router = express.Router();
 
+// Clients with a job being posted right now (see POST /).
+const posting = new Set();
+
 const USER_CARD = 'name avatar rating ratingCount city kycStatus';
 const CONTACT = 'phone email';
 const BIDDER_FIELDS =
@@ -193,39 +196,60 @@ router.post(
   async (req, res) => {
     const { title, description, category, budget, location, city, urgency, preferredDate, requestedTechnician } = req.body;
 
-    let target = null;
-    if (requestedTechnician) {
-      target = await User.findOne({ _id: requestedTechnician, role: 'technician', status: { $ne: 'suspended' } });
-      if (!target) {
-        discardUploads(req);
-        throw badRequest('That technician is not available');
+    // One post at a time per client (a double tap or a slow network can send
+    // the same form twice), then the duplicate and rate checks.
+    const key = String(req.user._id);
+    if (posting.has(key)) {
+      discardUploads(req);
+      const err = conflict('Your job is already being posted. Please wait a moment.');
+      err.code = 'posting_in_progress';
+      throw err;
+    }
+    posting.add(key);
+    try {
+      await jobs.checkNewJob(req.user._id, { title, description });
+    } catch (err) {
+      posting.delete(key);
+      discardUploads(req);
+      throw err;
+    }
+    try {
+      let target = null;
+      if (requestedTechnician) {
+        target = await User.findOne({ _id: requestedTechnician, role: 'technician', status: { $ne: 'suspended' } });
+        if (!target) {
+          discardUploads(req);
+          throw badRequest('That technician is not available');
+        }
       }
-    }
 
-    const job = new Job({
-      client: req.user._id,
-      title,
-      description,
-      category: category || 'general',
-      budget: Number(budget) || 0,
-      location: location || req.user.address || '',
-      city: city || req.user.city || '',
-      urgency: urgency || 'normal',
-      preferredDate: preferredDate ? new Date(preferredDate) : null,
-      images: (req.files || []).map((f) => f.filename),
-      requestedTechnician: target ? target._id : null,
-      ...jobLocation(req)
-    });
-    job.log('posted', req.user._id, target ? `Service requested from ${target.name}` : 'Job posted');
-    await job.save();
+      const job = new Job({
+        client: req.user._id,
+        title,
+        description,
+        category: category || 'general',
+        budget: Number(budget) || 0,
+        location: location || req.user.address || '',
+        city: city || req.user.city || '',
+        urgency: urgency || 'normal',
+        preferredDate: preferredDate ? new Date(preferredDate) : null,
+        images: (req.files || []).map((f) => f.filename),
+        requestedTechnician: target ? target._id : null,
+        ...jobLocation(req)
+      });
+      job.log('posted', req.user._id, target ? `Service requested from ${target.name}` : 'Job posted');
+      await job.save();
 
-    if (target) {
-      await notify(target._id, 'request', 'New service request', `${req.user.name} requested you for "${job.title}"`, { jobId: job._id });
-      realtime.emit(target._id, 'job:request', { jobId: job._id, title: job.title, clientName: req.user.name });
-    } else {
-      jobs.announce(job);
+      if (target) {
+        await notify(target._id, 'request', 'New service request', `${req.user.name} requested you for "${job.title}"`, { jobId: job._id });
+        realtime.emit(target._id, 'job:request', { jobId: job._id, title: job.title, clientName: req.user.name });
+      } else {
+        jobs.announce(job);
+      }
+      await respond(res, job, req.user, 201);
+    } finally {
+      posting.delete(key);
     }
-    await respond(res, job, req.user, 201);
   }
 );
 

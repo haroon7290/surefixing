@@ -9,6 +9,11 @@ process.env.JWT_SECRET = 'test-secret';
 // fallback deterministically (the Python service has its own tests).
 process.env.AI_SERVICE_URL = 'http://127.0.0.1:9';
 process.env.UPLOAD_DIR = path.join(os.tmpdir(), 'surefix-test-uploads');
+// Most tests post many similar jobs quickly; the duplicate-job limits have
+// their own test, which switches them on.
+process.env.JOB_MAX_OPEN = '1000';
+process.env.JOB_BURST_MAX = '1000';
+process.env.JOB_DUPLICATE_SIMILARITY = '2';
 
 // Each test file gets its own throwaway database on the local MongoDB
 // (override the server with MONGO_URL_TEST, e.g. in CI).
