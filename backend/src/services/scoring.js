@@ -45,7 +45,8 @@ const STOPWORDS = new Set(
     'who why dont doesnt cant wont isnt about around one two three since than then them they their ' +
     'hai hain ho raha rahi rahe mera meri mere ka ki ke ko se mein aur bhi ye yeh wo woh kar karna karni ' +
     'karwana karwani karo chahiye gaya gayi ga gi hy plz pls bhai sir nahi nahin bohat bahut ap aap hum ' +
-    'humara hamara liye')
+    'humara hamara liye ' +
+    'hi hello hey dear madam respected kindly thanks thank regards namaste ji good morning evening team')
     .split(/\s+/)
 );
 

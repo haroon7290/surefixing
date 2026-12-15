@@ -1,0 +1,179 @@
+{"text": "there is strong gas smell in the kitchen since last 30 minutes, we have left the flat please send someone immediately", "category": "plumbing", "urgency": "emergency"}
+{"text": "bathroom pipe burst, water shooting out from wall, flooding entire flat please come NOW", "category": "plumbing", "urgency": "emergency"}
+{"text": "exposed wire in bedroom wall near bed, can see the copper, kids are in the room please urgent", "category": "electrical", "urgency": "emergency"}
+{"text": "sewage smell and dirty water coming up from bathroom floor, whole bathroom flooded, can't use it at all", "category": "plumbing", "urgency": "emergency"}
+{"text": "front door lock completely broken, door won't shut at all, going to work now and can't lock the house, please fix immediately", "category": "locksmith", "urgency": "emergency"}
+{"text": "no water since yesterday 6pm, it's now 11am next day. 40+ hours. 3BHK in Hiranandani Mumbai. please escalate", "category": "plumbing", "urgency": "emergency"}
+{"text": "hall switchboard sparking and burning smell, I switched off the main but please send electrician immediately", "category": "electrical", "urgency": "emergency"}
+{"text": "balcony railing is wobbling badly, almost came off when I leaned on it. 9th floor flat, very dangerous please fix today", "category": "masonry", "urgency": "emergency"}
+{"text": "complete power cut in flat since last night, no backup either, fridge items spoiling, Whitefield Bengaluru, please urgent", "category": "electrical", "urgency": "emergency"}
+{"text": "AC totally dead, not switching on at all. 42 degree outside in Delhi NCR, elderly mother at home, please prioritise", "category": "hvac", "urgency": "high"}
+{"text": "geyser not giving hot water since 2 days. have a 4 month old baby at home. Pune flat. please send someone today only", "category": "appliance", "urgency": "high"}
+{"text": "only toilet in our PG is completely blocked, 6 of us staying here, very urgent please send plumber", "category": "plumbing", "urgency": "high"}
+{"text": "heavy cockroach problem in kitchen, coming out in daytime also, near food area. Hyderabad PG, please send pest control fast", "category": "pest_control", "urgency": "high"}
+{"text": "rats in the flat, saw two big ones last night near kitchen storage, also droppings near food area. please pest control urgent", "category": "pest_control", "urgency": "high"}
+{"text": "bedroom door locked from inside, kid is stuck in there, handle broken, please send someone immediately", "category": "locksmith", "urgency": "high"}
+{"text": "RO machine stopped working completely, no output water at all, 3 days now. only drinking source in our independent house Chennai", "category": "appliance", "urgency": "high"}
+{"text": "kitchen tap won't close, running full pressure nonstop since morning. wasting a lot of water, please send plumber today", "category": "plumbing", "urgency": "high"}
+{"text": "termites found in the wooden wardrobe in bedroom, lots of them, wood is getting damaged fast", "category": "pest_control", "urgency": "high"}
+{"text": "geyser sparking when I switch it on, turned it off immediately. please send electrician not regular repair guy", "category": "electrical", "urgency": "high"}
+{"text": "AC only blowing warm air, no cooling at all. bedroom in Mumbai flat, May month, very uncomfortable", "category": "hvac", "urgency": "high"}
+{"text": "AC running but making loud rattling noise from the indoor unit, cooling is fine but the noise is really disturbing", "category": "hvac", "urgency": "normal"}
+{"text": "bedroom light not working, changed the bulb already, still not coming on. wiring or switch issue maybe", "category": "electrical", "urgency": "normal"}
+{"text": "washing machine vibrating very hard during spin cycle and making loud banging sound. still washing but very noisy", "category": "appliance", "urgency": "normal"}
+{"text": "hall light keeps flickering, especially when microwave is on. slightly annoying, please check when free", "category": "electrical", "urgency": "normal"}
+{"text": "bathroom wall paint peeling badly near the shower, large patches, wet underneath, please fix", "category": "painting", "urgency": "normal"}
+{"text": "kitchen cabinet door hinge snapped, door just hanging on one side now. needs repair please", "category": "carpentry", "urgency": "normal"}
+{"text": "lots of ants near kitchen counter and sugar storage, been like this 3 days. please send pest control", "category": "pest_control", "urgency": "normal"}
+{"text": "staircase on 4th floor has been dirty for 4 days now, looks like housekeeping missed it. Sobha society Bengaluru", "category": "cleaning", "urgency": "normal"}
+{"text": "fridge not cooling properly, things inside getting warm, set it to max but same issue. independent house Pune", "category": "appliance", "urgency": "normal"}
+{"text": "doorbell completely dead, visitors have to call on phone. not urgent but please fix sometime this week", "category": "electrical", "urgency": "normal"}
+{"text": "pipe under kitchen sink dripping, kept a bucket for now. not emergency but please send plumber when available", "category": "plumbing", "urgency": "normal"}
+{"text": "bathroom exhaust fan stopped working, room gets very steamy after shower, please fix", "category": "hvac", "urgency": "normal"}
+{"text": "kitchen chimney making loud noise when running and not pulling smoke properly. cooking is smoky now", "category": "appliance", "urgency": "normal"}
+{"text": "hall power socket not working, other sockets fine. need it fixed for work from home setup please", "category": "electrical", "urgency": "normal"}
+{"text": "geyser leaking from bottom, small drip, not burst. been 2 days. please send someone before it gets worse", "category": "appliance", "urgency": "normal"}
+{"text": "mosquitoes a lot in the flat, especially evening time near bathroom. independent house Hyderabad", "category": "pest_control", "urgency": "normal"}
+{"text": "main door lock is stiff, very hard to turn the key, struggling every day. please oil or replace", "category": "locksmith", "urgency": "normal"}
+{"text": "small hairline crack on bedroom wall near window, not growing, just cosmetic, want to know if it needs attention", "category": "masonry", "urgency": "low"}
+{"text": "kitchen tap dripping very slowly, only at night when everything is quiet. not urgent at all, fix whenever", "category": "plumbing", "urgency": "low"}
+{"text": "bathroom towel rod came off wall on one side. still attached on other side. small fix needed", "category": "carpentry", "urgency": "low"}
+{"text": "one or two ants seen in bathroom, very minor. just logging it in case it gets worse later", "category": "pest_control", "urgency": "low"}
+{"text": "bedroom window handle loose, still opens and closes but wobbly. fix when convenient", "category": "carpentry", "urgency": "low"}
+{"text": "hall wall has some scuff marks and minor scratches, want a paint touch up done when painter is available", "category": "painting", "urgency": "low"}
+{"text": "AC working and cooling fine but making tik tik sound when it starts up. not urgent, just want it checked", "category": "hvac", "urgency": "low"}
+{"text": "balcony wall has some yellowish stains, just cosmetic no moisture. repaint needed whenever painter comes", "category": "painting", "urgency": "low"}
+{"text": "kitchen nall band nahi ho raha, paani waste ho raha hai poora din se. plumber ko bhej do jaldi", "category": "plumbing", "urgency": "high"}
+{"text": "hall mein switch se kuch crackle jaisi awaaz aa rahi hai, thodi darr lag rahi hai honestly", "category": "electrical", "urgency": "high"}
+{"text": "cockroch problem bohot ho gayi hai kitchen mein, raat ko bahut saare aate hain, pest control bhejo urgent", "category": "pest_control", "urgency": "high"}
+{"text": "the geysr is not givng hot watr since 3 days now. morningg shower very cold. plz send someoen", "category": "appliance", "urgency": "high"}
+{"text": "the ceeling fan in bedrrom stopped wrking completly, its very hot at nite. plz fix asap", "category": "electrical", "urgency": "high"}
+{"text": "washin machin making lod noise and stoped spining. cloths still wet after full cycl. need repair", "category": "appliance", "urgency": "normal"}
+{"text": "Hello sir, this is flat 8A, Godrej Emerald, Thane. The intercom unit in our flat is completely dead, not ringing at all. We cannot hear visitors at the gate. Please fix at the earliest convenience.", "category": "electrical", "urgency": "normal"}
+{"text": "Good afternoon. The common area near the mailboxes on ground floor has not been swept for the past week. Dust and leaves have accumulated. Kindly instruct housekeeping to clean the same.", "category": "cleaning", "urgency": "low"}
+{"text": "kitchen sink tap leaking badly, water all over the floor. please send plumber today itself", "category": "plumbing", "urgency": "high"}
+{"text": "no water supply in our PG since last night, 6 of us here and cant even brush teeth. please do something", "category": "plumbing", "urgency": "emergency"}
+{"text": "toilet overflowing, dirty water on floor, please send someone IMMEDIATELY. Flat 502 Oberoi Sky Heights Goregaon", "category": "plumbing", "urgency": "emergency"}
+{"text": "hot water tap in bathroom only giving cold water, cold tap is fine. please check", "category": "plumbing", "urgency": "normal"}
+{"text": "there is water dripping from under the kitchen sink cabinet, floor getting wet. small but continuous", "category": "plumbing", "urgency": "normal"}
+{"text": "bathroom tap dripping slowly at night, sound very annoying. not urgent but please fix when someone is free", "category": "plumbing", "urgency": "low"}
+{"text": "gas smell very strong in kitchen since morning, we have left the flat. please send someone RIGHT NOW. Hyderabad Jubilee Hills", "category": "plumbing", "urgency": "emergency"}
+{"text": "no current in entire flat since 6am, its 2pm now. please send electrician urgently. Chennai Adyar", "category": "electrical", "urgency": "emergency"}
+{"text": "switchboard near main door making loud crackling sound whenever I use it. bit scary honestly", "category": "electrical", "urgency": "high"}
+{"text": "bedroom light not working, replaced the bulb still nothing. must be wiring or switch problem", "category": "electrical", "urgency": "normal"}
+{"text": "hall fan running very slowly even at full speed, not giving enough air. its very hot in pune rn", "category": "electrical", "urgency": "normal"}
+{"text": "kitchen socket completely dead, nothing works when I plug in. other sockets fine", "category": "electrical", "urgency": "normal"}
+{"text": "power keeps going and coming every few minutes since last evening. inverter also not holding charge. Noida sector 62", "category": "electrical", "urgency": "high"}
+{"text": "doorbell stopped working suddenly, visitors have to call phone. small issue but please fix", "category": "electrical", "urgency": "low"}
+{"text": "AC in master bedroom totally dead, not turning on at all. its 40 degrees in Bengaluru today please send someone", "category": "hvac", "urgency": "high"}
+{"text": "AC running but only hot air coming out, no cooling at all. whole family suffering. Mumbai flat 3rd floor", "category": "hvac", "urgency": "high"}
+{"text": "AC making a very loud tik tik noise at night, cooling is okay but sound keeps me awake 😭", "category": "hvac", "urgency": "normal"}
+{"text": "water dripping from AC indoor unit onto the bed, big drops every few seconds. please fix today", "category": "hvac", "urgency": "high"}
+{"text": "bathroom exhaust fan not working, too much steam after shower, mirror stays fogged for hours", "category": "hvac", "urgency": "normal"}
+{"text": "kitchen chimney making strange humming sound and suction is very weak now. smoke stays in kitchen", "category": "hvac", "urgency": "normal"}
+{"text": "balcony railing is wobbling badly, feels very unsafe. my child plays there please send someone urgently", "category": "masonry", "urgency": "emergency"}
+{"text": "floor tile cracked in kitchen near the entrance, sharp edge sticking up. someone will get hurt", "category": "masonry", "urgency": "normal"}
+{"text": "cockroaches in PG kitchen, very bad. coming out even in daytime now. 4-5 of us here are disgusted please send pest control", "category": "pest_control", "urgency": "high"}
+{"text": "found rat droppings in kitchen cabinets, also heard something at night. need pest control asap", "category": "pest_control", "urgency": "high"}
+{"text": "getting bitten every night, I think there are bed bugs in the mattress. please send pest control urgently", "category": "pest_control", "urgency": "high"}
+{"text": "trail of ants coming from bedroom window corner going towards the kitchen. not huge but getting more", "category": "pest_control", "urgency": "low"}
+{"text": "too many lizards in this PG room and kitchen, really cant deal with it. please arrange pest treatment", "category": "pest_control", "urgency": "normal"}
+{"text": "mosquitoes very bad in common garden area of society, standing water in plant pots I think. need fogging done", "category": "pest_control", "urgency": "normal"}
+{"text": "geyser not giving hot water at all since yesterday. elderly parents staying with us, very difficult for them. please prioritize", "category": "appliance", "urgency": "high"}
+{"text": "washing machine not starting at all, just beeping and showing error. full load of clothes stuck inside", "category": "appliance", "urgency": "normal"}
+{"text": "RO purifier stopped giving water, light is on but nothing comes out when I press. been 2 days", "category": "appliance", "urgency": "normal"}
+{"text": "fridge not cooling since morning, ice cream melted, vegetables going bad. please send someone today", "category": "appliance", "urgency": "high"}
+{"text": "chimney in kitchen stopped working suddenly, not turning on at all. please arrange service", "category": "appliance", "urgency": "normal"}
+{"text": "microwave turns on but doesnt heat food at all. tried all settings still cold food", "category": "appliance", "urgency": "low"}
+{"text": "main door lock completely jammed from outside, my wife and kids stuck outside flat. please send locksmith RIGHT NOW. Bengaluru HSR Layout", "category": "locksmith", "urgency": "emergency"}
+{"text": "front door lock not latching properly, door doesnt stay closed if not locked. security concern at night", "category": "locksmith", "urgency": "high"}
+{"text": "bathroom door latch broken, door wont stay shut. need it fixed before evening please, guests coming", "category": "locksmith", "urgency": "normal"}
+{"text": "video intercom not working since 3 days, cant see who is at door. please fix", "category": "electrical", "urgency": "normal"}
+{"text": "garbage not collected from our floor for 4 days, smell is terrible in the corridor. please address", "category": "cleaning", "urgency": "normal"}
+{"text": "parking area very dirty, oil stains and litter everywhere. hasnt been cleaned in weeks it seems", "category": "cleaning", "urgency": "low"}
+{"text": "staircase from ground to 2nd floor is very dirty with mud and leaves, someone needs to sweep it", "category": "cleaning", "urgency": "low"}
+{"text": "paint on the hall wall is peeling badly near the main door, big chunks coming off. looks terrible", "category": "painting", "urgency": "low"}
+{"text": "kitchen wall paint has started bubbling and falling off, damp feeling behind it. please repaint after checking cause", "category": "painting", "urgency": "normal"}
+{"text": "bedroom door not closing at all, wood is swollen. have to leave it open all night which is a problem", "category": "carpentry", "urgency": "normal"}
+{"text": "kitchen cabinet door hinge completely broken, door fallen off. please send carpenter", "category": "carpentry", "urgency": "normal"}
+{"text": "wardrobe in master bedroom shelf collapsed, rod also fallen. clothes all on floor. need carpenter asap", "category": "carpentry", "urgency": "normal"}
+{"text": "main door hinge very squeaky, wakes up the baby every time we open or close. small but very annoying", "category": "carpentry", "urgency": "low"}
+{"text": "kitchen window frame broken, window not sitting properly in frame. wind and insects coming in", "category": "carpentry", "urgency": "normal"}
+{"text": "hi the kichen tap is leeking badly wateer on floor pls snd plumbr fast flat 204", "category": "plumbing", "urgency": "high"}
+{"text": "no currnt in our PG sinc 5am its 10am now pleese send elctrician urgnt we r all late for ofice", "category": "electrical", "urgency": "emergency"}
+{"text": "ac not wurking since yesturday only hot air comng out please fix todey its too hot in hydrabad", "category": "hvac", "urgency": "high"}
+{"text": "cockroch problem vry bad in kicthen cant even coock pls send pest contrl asap 🙏", "category": "pest_control", "urgency": "high"}
+{"text": "geyzr not givng hot watr since 2 day baby at home pls snd somone urgent", "category": "appliance", "urgency": "high"}
+{"text": "maindoor lok jam cant opn from outsid famly stuck outsid pls send loksmith nw!!", "category": "locksmith", "urgency": "emergency"}
+{"text": "washng machne makng loud nois not compltng cycl pls fix wen free not urgnt", "category": "appliance", "urgency": "normal"}
+{"text": "bhai yaar bathroom mein paani bilkul nahi aa raha subah se, please koi bhejo na jaldi. sabka kaam atka hua hai", "category": "plumbing", "urgency": "high"}
+{"text": "yaar hall mein light flicker kar rahi hai subah se, thodi si annoying ho gayi hai. koi dekh sakta hai kya", "category": "electrical", "urgency": "normal"}
+{"text": "bhai AC chalu hai but thandi hawa nahi aa rahi, sirf normal air. bahaar 40 degree hai please aaj hi fix karo", "category": "hvac", "urgency": "high"}
+{"text": "ghar ke andar gas ki smell aa rahi thi, hum bahar aa gaye hain. please ABHI bhejo kisi ko. bahut dangerous lag raha hai", "category": "plumbing", "urgency": "emergency"}
+{"text": "Respected sir/madam, I would like to report that the water supply in our independent house has been completely stopped since yesterday evening. We have a family of five including one infant. Kindly arrange for urgent plumbing assistance or water tanker at the earliest. Thank you.", "category": "plumbing", "urgency": "emergency"}
+{"text": "Hello, this is flat 1204 at Prestige Lakeside Habitat Bengaluru. The bedroom AC has developed a small water drip issue. Not very urgent but would appreciate if someone could check at the earliest convenience. Thank you.", "category": "hvac", "urgency": "normal"}
+{"text": "Hi, I am writing to report a persistent pest issue in our kitchen. We have observed cockroaches for the past week, despite keeping the area clean. We would like a professional pest control treatment scheduled at your earliest convenience. We are available on weekdays after 6pm.", "category": "pest_control", "urgency": "high"}
+{"text": "Good morning. The paint on the balcony wall has been peeling for some time now. I understand this is a low priority but would appreciate if it could be scheduled for touch-up during the next maintenance round. Thank you.", "category": "painting", "urgency": "low"}
+{"text": "Respected sir, I beg to bring to your attention that the main door of my room in the PG has developed a crack in the wooden frame over the past few days. The door is still functional but the crack is growing. Kindly arrange for a carpenter at your earliest convenience.", "category": "carpentry", "urgency": "normal"}
+{"text": "I keep hearing a dripping sound inside the wall near the bathroom at night. nothing visible outside but sound is definitely there. please check", "category": "plumbing", "urgency": "normal"}
+{"text": "there is a faint burning smell near the hall switchboard sometimes, not always but it worries me", "category": "electrical", "urgency": "high"}
+{"text": "bedroom door closes by itself every time, even when we prop it open. hinge issue maybe, can someone fix", "category": "carpentry", "urgency": "low"}
+{"text": "there is a low buzzing sound coming from bedroom wall near the light switch, constant humming. please check if its electrical", "category": "electrical", "urgency": "high"}
+{"text": "very strong gas smell in kitchen since last 30 minutes. we have switched off cylinder but smell still there. please emergency please", "category": "plumbing", "urgency": "emergency"}
+{"text": "main door lock completely broken from inside, cannot secure the flat at all. staying alone. this is not safe please send locksmith tonight", "category": "locksmith", "urgency": "emergency"}
+{"text": "socket in bedroom caught fire for 2 seconds, small flame, smoke smell still there. turned off main switch. please come immediately do not delay", "category": "electrical", "urgency": "emergency"}
+{"text": "kitchen sink pipe burst, water spraying everywhere. turned off water valve. floor completely flooded already reaching utility room. PLEASE COME NOW", "category": "plumbing", "urgency": "emergency"}
+{"text": "switchboard in bathroom sparking when we turn on geyser switch, burning smell also. stopped using it. please electrician urgently water+electricity is dangerous", "category": "electrical", "urgency": "emergency"}
+{"text": "AC has completely stopped, not even fan running. outside is 41 degrees. my mother is 78 and has heart condition. please send someone today itself", "category": "hvac", "urgency": "high"}
+{"text": "geyser giving no hot water for 3 days. have a 3 month old baby at home, cold water bathing not possible. please repair today", "category": "appliance", "urgency": "high"}
+{"text": "rats in the flat, spotted 2 in kitchen and 1 in hall last night. chewed through a packet. cannot leave food out. please arrange pest control asap", "category": "pest_control", "urgency": "high"}
+{"text": "entire flat no power since last night 11pm. its morning now. other flats in building have current. fridge off, everything off. please send electrician today", "category": "electrical", "urgency": "high"}
+{"text": "toilet flush completely not working, cannot flush at all. single bathroom flat with family of 4. very urgent please send plumber today", "category": "plumbing", "urgency": "high"}
+{"text": "cockroaches everywhere in kitchen, even daytime now. getting into utensils and food. very bad situation. pest control urgent please", "category": "pest_control", "urgency": "high"}
+{"text": "bathroom tap running non-stop cannot shut it off. tried everything, tap handle spinning freely. so much water wasting. please plumber today", "category": "plumbing", "urgency": "high"}
+{"text": "intercom totally dead since 4 days. guard not calling when visitors come. missing deliveries daily. please fix this week", "category": "electrical", "urgency": "high"}
+{"text": "geyser switch sparks and trips every time we turn on. not using it now but need electrician, seems wiring issue not geyser issue", "category": "electrical", "urgency": "high"}
+{"text": "bedroom AC running but only blowing room temperature air, no cooling at all. please send hvac service. its getting hot", "category": "hvac", "urgency": "normal"}
+{"text": "hall light keeps flickering. replaced bulb but still flickering. might be wiring. please send electrician when available", "category": "electrical", "urgency": "normal"}
+{"text": "bathroom exhaust fan not working since 1 week. too much steam and humidity building up after shower. mirror always fogged. please fix", "category": "hvac", "urgency": "normal"}
+{"text": "pipe under kitchen sink dripping, put a small bucket. not flood situation but please send plumber this week to fix properly", "category": "plumbing", "urgency": "normal"}
+{"text": "one socket in hall not working, plugged in TV and nothing. other sockets fine. please send electrician to check that point", "category": "electrical", "urgency": "normal"}
+{"text": "doorbell not working at all. guests have to call on phone to let us know they are here. please fix when electrician comes next", "category": "electrical", "urgency": "normal"}
+{"text": "fridge stopped cooling properly, things inside are barely cold. making louder noise than usual. please send appliance repair person", "category": "appliance", "urgency": "normal"}
+{"text": "RO water purifier dispensing very slowly, thin trickle. might need filter change. please schedule service visit", "category": "appliance", "urgency": "normal"}
+{"text": "few ants in kitchen near the sugar area, small trail. not major infestation but annoying. can pest control spray when they come for building treatment", "category": "pest_control", "urgency": "normal"}
+{"text": "garbage not collected from our floor corridor for 3 days. bad smell spreading. please arrange housekeeping to clear today", "category": "cleaning", "urgency": "normal"}
+{"text": "kitchen cabinet door hinge broken, door hanging at an angle. cannot close cabinet properly. please send carpenter", "category": "carpentry", "urgency": "normal"}
+{"text": "CCTV near building entrance is showing blank screen. security told us its been offline 3 days. please fix, safety concern", "category": "electrical", "urgency": "normal"}
+{"text": "hall paint peeling in big strip near the main door, looks bad. no moisture issue, just old paint coming off. please schedule painter", "category": "painting", "urgency": "normal"}
+{"text": "bedroom door squeaks very loudly when opened. wakes up baby every night. can someone just oil the hinge please", "category": "carpentry", "urgency": "low"}
+{"text": "small drip from kitchen tap, one drop every minute or so. not urgent at all. just note for whenever plumber visits next", "category": "plumbing", "urgency": "low"}
+{"text": "small yellow paint stain on bedroom wall from old furniture, cosmetic only. please touch up whenever painter comes for building round", "category": "painting", "urgency": "low"}
+{"text": "1-2 lizards in kitchen occasionally, nothing major. just mention to pest control at next routine visit", "category": "pest_control", "urgency": "low"}
+{"text": "wardrobe handle in bedroom is loose, wobbles when you pull it. still works. low priority fix please", "category": "carpentry", "urgency": "low"}
+{"text": "hairline crack on hall wall near door frame. no moisture, no spreading. just for records. can fill during next maintenance visit", "category": "masonry", "urgency": "low"}
+{"text": "balcony paint faded and chalky. no peeling or moisture. note for next repainting cycle only", "category": "painting", "urgency": "low"}
+{"text": "bathroom tap handle is a bit stiff to turn. works fine but requires more effort than before. low priority just note it", "category": "plumbing", "urgency": "low"}
+{"text": "small rust spots on kitchen sink edge. not leaking, just cosmetic. please note for next maintenance", "category": "masonry", "urgency": "low"}
+{"text": "kitchen shelf bracket little loose, shelf still holding but slight wobble. no rush, just flag for carpenter next visit", "category": "carpentry", "urgency": "low"}
+{"text": "AC in hall making slight ticking sound sometimes, cooling is fine. low priority but please check when hvac comes next", "category": "hvac", "urgency": "low"}
+{"text": "bhai bathroom ki naali choke ho gayi, paani nikalta hi nahi. 20 minute se zyada khada rehta hai. please plumber bhejo jaldi", "category": "plumbing", "urgency": "normal"}
+{"text": "yaar geyser se bilkul garam paani nahi aa raha 2 din se. subah thande paani se nahaana padh raha hai. please repair wala bhejo", "category": "appliance", "urgency": "high"}
+{"text": "AC chal toh raha hai but thanda kuch bhi nahi kar raha. bahaar bahut garmi hai. please aaj hi hvac wala bhejo", "category": "hvac", "urgency": "high"}
+{"text": "hall mein switchboard se crackling ki awaaz aa rahi hai, thoda darr lag raha hai. please electrician ko bhejo dekho kya problem hai", "category": "electrical", "urgency": "high"}
+{"text": "kitchen mein gas ki smell aa rahi hai subah se. cylinder band kar diya hai phir bhi smell aa rahi hai. please emergency mein koi bhejo", "category": "plumbing", "urgency": "emergency"}
+{"text": "hello sir, this is PG room 8. the bathroom geysar not wrking since yasterday. cold water only. pls send repair man", "category": "appliance", "urgency": "high"}
+{"text": "the kichan tap is nt stoping, water going continuosly. i trid to close but not closng. plz snd plmbr fast", "category": "plumbing", "urgency": "high"}
+{"text": "cockroch vry bad in kichen now. cmng out even in day time. getting in to vessels also. pest contrl plz snd urgntly", "category": "pest_control", "urgency": "high"}
+{"text": "hall lite nt wrking 3 days. very drk at nite. pls fix wen electricn availble", "category": "electrical", "urgency": "normal"}
+{"text": "washng machin making lod nois and vibrating too mch. cloths nt clning proply also. plz arrange repir", "category": "appliance", "urgency": "normal"}
+{"text": "dooor lock of main entrns not wrking prprly, vry stif to opn. plz snd locksmth to fix", "category": "locksmith", "urgency": "normal"}
+{"text": "Hello, I am from flat 1204, Godrej Meridien Gurugram. I would like to report that the bedroom air conditioning unit has completely stopped functioning since this morning. The temperature outside is 43 degrees. Kindly arrange for a technician at your earliest convenience.", "category": "hvac", "urgency": "high"}
+{"text": "Respected sir/madam, I wish to bring to your notice that the kitchen tap in my flat 302, A wing has been dripping continuously since two days. I request you to kindly send a plumber at your earliest convenience. Thank you.", "category": "plumbing", "urgency": "normal"}
+{"text": "society compound area near the parking has paan stains and garbage. residents keep dumping. please clean and put a notice", "category": "cleaning", "urgency": "normal"}
+{"text": "Hi flat 803 Prestige Tech Vista Bengaluru. Bedroom AC indoor unit is dripping water inside the room, collecting on floor. AC is still running but water dripping from the unit itself", "category": "hvac", "urgency": "high"}
+{"text": "PG room 6 Indiranagar Bengaluru. the room door lock broken from inside, cannot lock at all. staying alone, very unsafe. please send locksmith today night", "category": "locksmith", "urgency": "emergency"}
+{"text": "kitchen chimney completely dead, not switching on at all. lot of smoke in kitchen when cooking. please send repair person", "category": "appliance", "urgency": "high"}
+{"text": "PG Andheri Mumbai room 9. bedroom window grill latch broken, window swinging open in wind. security concern. please fix", "category": "locksmith", "urgency": "normal"}
+{"text": "luxury apartment Bandra Mumbai flat 2201. balcony railing has a loose section, wobbles when you lean on it. this is dangerous please fix before someone gets hurt", "category": "masonry", "urgency": "high"}
+{"text": "paying 50k rent and BWSSB water not coming for 2 days, tanker also not arranged. completely unacceptable. please fix today", "category": "plumbing", "urgency": "emergency"}

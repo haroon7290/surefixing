@@ -1,8 +1,14 @@
 """Multinomial Naive Bayes classifier for home-repair problem descriptions.
 
 Pure Python (no NumPy / scikit-learn) so the service installs anywhere.
-Trained at import time on ``training_data`` — a few hundred short
-examples plus keyword lexicons — which takes a few milliseconds.
+Trained at import time on two sources:
+
+* ``training_data`` — hand-written SureFix descriptions (English and Roman
+  Urdu) plus keyword lexicons, and
+* ``data/public_train.jsonl`` — tenant repair tickets from a public MIT-licensed
+  dataset, mapped to SureFix categories by ``scripts/prepare_public_data.py``.
+  They count at ``PUBLIC_WEIGHT`` so the larger public set adds vocabulary
+  without drowning out the SureFix-specific phrasing.
 
 Features are stemmed unigrams + bigrams. Priors are uniform so categories
 with more examples aren't favoured. Posterior probabilities are tempered
@@ -10,8 +16,10 @@ by how much known evidence the text contains, so "hello" doesn't come back
 as a confident guess.
 """
 
+import json
 import math
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .text import tokenize, with_bigrams
@@ -20,6 +28,21 @@ from .training_data import LEXICON, SAMPLES
 ALPHA = 0.5            # Laplace smoothing
 LEXICON_WEIGHT = 3     # one lexicon phrase counts like three sample mentions
 MIN_PROBABILITY = 0.25  # top posterior below this → treat as "general" (uniform is ~0.08)
+PUBLIC_WEIGHT = 0.25    # one public ticket counts as a quarter of a hand-written sample
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+def load_public(split: str = "train") -> List[dict]:
+    """Rows of {text, category, urgency}; empty if the file is missing."""
+    path = DATA_DIR / f"public_{split}.jsonl"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+PUBLIC_TRAIN = load_public("train")
 
 
 class NaiveBayes:
@@ -73,6 +96,8 @@ def _training_docs() -> List[Tuple[str, List[str], int]]:
             feats = with_bigrams(toks)
             # A phrase's bigram is the strongest signal ("washing machine").
             docs.append((label, feats, LEXICON_WEIGHT))
+    for row in PUBLIC_TRAIN:
+        docs.append((row["category"], with_bigrams(tokenize(row["text"])), PUBLIC_WEIGHT))
     return docs
 
 
@@ -123,4 +148,6 @@ def model_info() -> dict:
         "vocabulary": len(MODEL.vocab),
         "trainingDocuments": MODEL.samples,
         "samplesPerCategory": {c: len(s) for c, s in SAMPLES.items()},
+        "publicSamples": len(PUBLIC_TRAIN),
+        "publicWeight": PUBLIC_WEIGHT,
     }
