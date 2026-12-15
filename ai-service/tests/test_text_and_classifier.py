@@ -1,6 +1,6 @@
 import pytest
 
-from app.classifier import classify, model_info
+from app.classifier import PUBLIC_TRAIN, classify, load_public, model_info
 from app.text import stem, tokenize
 from app.urgency import detect_urgency
 
@@ -25,6 +25,20 @@ def test_heldout_accuracy():
     correct = sum(classify(text)["category"] == label for text, label in HELDOUT)
     accuracy = correct / len(HELDOUT)
     assert accuracy >= 0.85, f"held-out accuracy dropped to {accuracy:.0%}"
+
+
+def test_public_test_split_accuracy():
+    """Public tickets the model never trained on (deduplicated against training)."""
+    rows = load_public("test")
+    assert len(rows) > 150
+    correct = sum(classify(r["text"])["category"] == r["category"] for r in rows)
+    assert correct / len(rows) >= 0.9, f"public test accuracy dropped to {correct / len(rows):.0%}"
+
+
+def test_public_data_never_overlaps_heldout_or_test():
+    train = {r["text"].lower() for r in PUBLIC_TRAIN}
+    assert not train & {t.lower() for t, _ in HELDOUT}
+    assert not train & {r["text"].lower() for r in load_public("test")}
 
 
 def test_unknown_text_is_general_with_low_confidence():

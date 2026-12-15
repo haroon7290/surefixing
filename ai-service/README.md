@@ -58,23 +58,37 @@ curl -s -X POST localhost:5001/analyze -H 'Content-Type: application/json' \
 
 ### 1. Category classifier (`app/classifier.py`)
 
-* Text → lower-case → stopwords removed → light stemming
+* Text → lower-case → non-letters removed → stopwords (English, Roman Urdu,
+  greetings) removed → light stemming
   (`leaking→leak`, `pipes→pipe`) → unigrams **and bigrams**
   (`washing machine → wash_machine`).
 * Multinomial Naive Bayes with Laplace smoothing (α = 0.5) and uniform
-  priors, trained at start-up on `app/training_data.py`: ~160 labelled
-  customer descriptions plus a keyword lexicon per category (lexicon phrases
-  weigh 3×).
+  priors, trained at start-up on two sources:
+  * `app/training_data.py`: 326 hand-written SureFix customer descriptions
+    (English and Roman Urdu) plus a keyword lexicon of 417 phrases across
+    12 categories (each lexicon phrase weighs 3×).
+  * `app/data/public_train.jsonl`: 1,957 tenant repair tickets from the public
+    MIT-licensed [Indian Synthetic Property Maintenance Ticket Triage](https://huggingface.co/datasets/svr99991/india-synthetic-property-maintenance-tickets)
+    dataset (English and Hinglish), mapped to SureFix categories by
+    `scripts/prepare_public_data.py`. Each public ticket weighs 0.25, so
+    SureFix phrasing still leads. See `app/data/README.md`.
 * Confidence = top posterior × an evidence factor (texts with only one or
   two known words can't produce a 99% guess). If the top posterior is under
   0.25 the request is treated as *General handyman*.
-* Accuracy on a held-out set of phrasings the model never saw
-  (`tests/heldout.py`): **~89%** (12 categories; uniform guessing would be
-  8%). The test suite fails if it drops below 85%.
+* Accuracy (`python scripts/evaluate.py`):
+
+  | Test set | Hand-written only | + public data |
+  |---|---|---|
+  | SureFix held-out, 36 descriptions (`tests/heldout.py`) | 34/36 (94.4%) | 33/36 (91.7%) |
+  | Public test split, 179 tickets never trained on | 132/179 (73.7%) | 171/179 (95.5%) |
+
+  Uniform guessing would be 8%. The test suite fails if held-out accuracy
+  drops below 85% or public-test accuracy below 90%.
 
 **Teach it new phrasing:** add sentences to `SAMPLES` in
-`app/training_data.py` and restart. Never copy `tests/heldout.py` lines into
-training, or the accuracy number stops meaning anything.
+`app/training_data.py` and restart. Never copy `tests/heldout.py` lines or
+`app/data/public_test.jsonl` into training, or the accuracy numbers stop
+meaning anything.
 
 ### 2. Urgency (`app/urgency.py`)
 
@@ -108,7 +122,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-33 tests: stemming, held-out accuracy, urgency, scoring properties (weights
+36 tests: stemming, held-out accuracy, urgency, scoring properties (weights
 sum to 1, Bayesian damping, urgency boost, price/budget notes), API
 contracts, and a **parity test** that runs the backend's JS fallback through
 Node and checks it ranks identically to this service.
