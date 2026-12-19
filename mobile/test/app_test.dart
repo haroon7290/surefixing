@@ -362,7 +362,7 @@ void main() {
 
       await tapOn(tester, find.text('Hire · Rs 2,800'));
       expect(find.text('Hire Ahmad'), findsOneWidget);
-      expect(find.text('SureFix Wallet'), findsOneWidget);
+      expect(find.text('Handyman Wallet'), findsOneWidget);
 
       await tester.tap(find.text('Hire · Rs 2,800').last);
       await settle(tester);
@@ -468,7 +468,7 @@ void main() {
       await pumpApp(tester, role: 'supplier', size: desktop);
       navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const RentalDetailScreen(rentalId: 'r3', forSupplier: true)));
       await settle(tester);
-      for (final text in ['Invoice', 'Tool price', 'Delivery', 'Subtotal', 'Rs 32,300', 'SureFix service fee', 'You receive', 'Rs 29,070', 'From (supplier)', 'Billed to (customer)']) {
+      for (final text in ['Invoice', 'Tool price', 'Delivery', 'Subtotal', 'Rs 32,300', 'Handyman service fee', 'You receive', 'Rs 29,070', 'From (supplier)', 'Billed to (customer)']) {
         expect(find.text(text), findsWidgets, reason: text);
       }
       expect(find.textContaining('INV-1002'), findsWidgets);
@@ -657,13 +657,13 @@ void main() {
       expect(find.byType(JobDetailScreen), findsOneWidget);
     });
 
-    testWidgets('a user messages SureFix Support and never sees who on the team replied', (tester) async {
+    testWidgets('a user messages Handyman Support and never sees who on the team replied', (tester) async {
       await pumpApp(tester, role: 'client');
       navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const AccountScreen()));
       await settle(tester);
-      await tapOn(tester, find.text('Message SureFix Support'));
-      expect(find.text('SureFix Support'), findsWidgets);
-      expect(find.text('Official SureFix team'), findsOneWidget);
+      await tapOn(tester, find.text('Message Handyman Support'));
+      expect(find.text('Handyman Support'), findsWidgets);
+      expect(find.text('Official Handyman team'), findsOneWidget);
       expect(find.text('Re: Job: AC not cooling'), findsOneWidget);
       expect(find.textContaining('Admin'), findsNothing); // the admin's name is never shown
       await tester.enterText(find.byType(TextField).last, 'The AC is still dripping');
@@ -672,13 +672,13 @@ void main() {
       expect(sentBodies['POST /api/messages/support'], containsPair('text', 'The AC is still dripping'));
     });
 
-    testWidgets('an admin messages any user as SureFix Support, with the topic once', (tester) async {
+    testWidgets('an admin messages any user as Handyman Support, with the topic once', (tester) async {
       await pumpApp(tester, role: 'admin', size: desktop);
       navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const AdminUsersScreen()));
       await settle(tester);
       await tapOn(tester, find.byTooltip('Actions for Ahmad Raza'));
-      await tapOn(tester, find.text('Message as SureFix Support'));
-      expect(find.textContaining('You are writing as SureFix Support'), findsOneWidget);
+      await tapOn(tester, find.text('Message as Handyman Support'));
+      expect(find.textContaining('You are writing as Handyman Support'), findsOneWidget);
       await tester.enterText(find.byType(TextField).last, 'Please call the client today.');
       await tapOn(tester, find.byTooltip('Send'));
       expect(sent, contains('POST /api/messages/support/t1'));
@@ -695,7 +695,7 @@ void main() {
       expect(sentBodies['POST /api/messages/support/t1'], containsPair('about', 'Job SF-1002: AC not cooling — needs gas refill'));
     });
 
-    testWidgets('admins read any chat between users and can step in as SureFix', (tester) async {
+    testWidgets('admins read any chat between users and can step in as Handyman', (tester) async {
       await pumpApp(tester, role: 'admin', size: desktop);
       SiteNav.select('messages');
       await settle(tester);
@@ -708,8 +708,8 @@ void main() {
       expect(find.text('On my way, about 20 minutes.'), findsOneWidget);
       expect(sent, isEmpty); // read-only: nothing marked as read
       resetPushGuard();
-      await tapOn(tester, find.text('Message Ahmad as SureFix'));
-      expect(find.textContaining('You are writing as SureFix Support'), findsOneWidget);
+      await tapOn(tester, find.text('Message Ahmad as Handyman'));
+      expect(find.textContaining('You are writing as Handyman Support'), findsOneWidget);
       expect(find.textContaining('Re: Job: AC not cooling'), findsWidgets);
     });
 

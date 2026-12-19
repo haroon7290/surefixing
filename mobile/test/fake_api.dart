@@ -130,15 +130,15 @@ final List<Json> fakeRentals = [
 const Json _payout = {'method': 'mobile_wallet', 'provider': 'JazzCash', 'accountTitle': 'Sara Khan', 'accountNumber': '0300-1234501'};
 
 final List<Json> fakeAccounts = [
-  {'_id': 'pa1', 'kind': 'bank', 'provider': 'Meezan Bank', 'accountTitle': 'SureFix Services', 'accountNumber': '0101-0104567890', 'iban': 'PK36MEZN0001010104567890', 'instructions': 'Use your name as the reference.', 'active': true},
-  {'_id': 'pa2', 'kind': 'mobile_wallet', 'provider': 'JazzCash', 'accountTitle': 'SureFix Services', 'accountNumber': '0300-1112233', 'active': true},
+  {'_id': 'pa1', 'kind': 'bank', 'provider': 'Meezan Bank', 'accountTitle': 'Handyman Services', 'accountNumber': '0101-0104567890', 'iban': 'PK36MEZN0001010104567890', 'instructions': 'Use your name as the reference.', 'active': true},
+  {'_id': 'pa2', 'kind': 'mobile_wallet', 'provider': 'JazzCash', 'accountTitle': 'Handyman Services', 'accountNumber': '0300-1112233', 'active': true},
 ];
 
 final List<Json> fakeWalletRequests = [
-  {'_id': 'wr1', 'kind': 'deposit', 'amount': 5000, 'status': 'pending', 'sentTo': {'method': 'mobile_wallet', 'provider': 'JazzCash', 'accountTitle': 'SureFix Services', 'accountNumber': '0300-1112233'},
+  {'_id': 'wr1', 'kind': 'deposit', 'amount': 5000, 'status': 'pending', 'sentTo': {'method': 'mobile_wallet', 'provider': 'JazzCash', 'accountTitle': 'Handyman Services', 'accountNumber': '0300-1112233'},
     'transactionId': 'JC48213977', 'proofImage': '', 'note': 'Sent at 2:15 pm', 'createdAt': _ago(const Duration(hours: 2))},
   {'_id': 'wr2', 'kind': 'withdrawal', 'amount': 3000, 'status': 'pending', 'payout': _payout, 'createdAt': _ago(const Duration(hours: 5))},
-  {'_id': 'wr3', 'kind': 'deposit', 'amount': 2000, 'status': 'rejected', 'sentTo': {'method': 'bank', 'provider': 'Meezan Bank', 'accountTitle': 'SureFix Services', 'accountNumber': '0101-0104567890'},
+  {'_id': 'wr3', 'kind': 'deposit', 'amount': 2000, 'status': 'rejected', 'sentTo': {'method': 'bank', 'provider': 'Meezan Bank', 'accountTitle': 'Handyman Services', 'accountNumber': '0101-0104567890'},
     'transactionId': 'EP77001234', 'adminNote': 'Not in our statement', 'reviewedBy': {'name': 'Admin'}, 'reviewedAt': _ago(const Duration(days: 8)), 'createdAt': _ago(const Duration(days: 8))},
   {'_id': 'wr4', 'kind': 'withdrawal', 'amount': 20000, 'status': 'approved', 'payout': _payout, 'reference': 'HBL-FT-55120931', 'reviewedBy': {'name': 'Admin'}, 'reviewedAt': _ago(const Duration(days: 6)), 'createdAt': _ago(const Duration(days: 6))},
 ];
@@ -229,7 +229,7 @@ dynamic _route(String method, String path, Map<String, String> q, String role) {
       {'bidId': 'b1', 'technicianId': 't1', ..._tech1, 'amount': 2800, 'etaDays': 0, 'message': 'I can come this afternoon with spare fittings.', 'bidStatus': 'pending',
         'score': 4.45, 'matchPercent': 89, 'reasons': ['Rated 4.7★ by 12 clients', 'Specialises in plumbing', 'Lowest bid'], 'notes': <String>[], 'engine': 'fallback'},
       {'bidId': 'b2', 'technicianId': 't2', ..._tech2, 'amount': 3400, 'etaDays': 1, 'message': '', 'bidStatus': 'pending',
-        'score': 2.6, 'matchPercent': 52, 'reasons': ['In your city'], 'notes': ['New on SureFix — no reviews yet'], 'engine': 'fallback'},
+        'score': 2.6, 'matchPercent': 52, 'reasons': ['In your city'], 'notes': ['New on Handyman — no reviews yet'], 'engine': 'fallback'},
     ];
   }
   if (path.startsWith('/api/jobs/')) return job(path.split('/')[3]);
@@ -273,7 +273,7 @@ dynamic _route(String method, String path, Map<String, String> q, String role) {
         {'kind': 'support', 'supportUser': 'c1', 'other': {'id': 'c1', 'name': 'Sara Khan', 'avatar': '', 'role': 'client', 'online': true},
           'lastMessage': {..._message('s2', 'c1', '', 'He came but the AC still drips.'), 'job': null, 'support': 'c1', 'thread': 'support:c1', 'recipient': null}, 'unread': 1}
       else
-        {'kind': 'support', 'other': {'id': 'support', 'name': 'SureFix Support', 'avatar': '', 'role': 'support', 'online': true},
+        {'kind': 'support', 'other': {'id': 'support', 'name': 'Handyman Support', 'avatar': '', 'role': 'support', 'online': true},
           'lastMessage': {..._message('s1', 'support', me['id'] as String, 'Did the technician arrive?'), 'job': null, 'support': me['id'], 'thread': 'support:${me['id']}', 'fromSupport': true}, 'unread': 1},
     ];
   }
@@ -284,7 +284,7 @@ dynamic _route(String method, String path, Map<String, String> q, String role) {
     Json support(String id, bool fromTeam, String text, {String about = ''}) => {
           '_id': id, 'support': user, 'thread': 'support:$user', 'fromSupport': fromTeam, 'about': about,
           'sender': fromTeam ? (team ? 'a1' : 'support') : user, 'recipient': fromTeam ? user : null,
-          'senderName': fromTeam ? (team ? 'Admin' : 'SureFix Support') : 'Sara Khan',
+          'senderName': fromTeam ? (team ? 'Admin' : 'Handyman Support') : 'Sara Khan',
           'text': text, 'image': '', 'readAt': null, 'createdAt': _ago(const Duration(minutes: 30)),
         };
     if (path.endsWith('/read')) return {'ok': true};

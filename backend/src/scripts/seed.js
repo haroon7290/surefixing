@@ -1,7 +1,7 @@
 // Demo data for presentations and local development.
 //
 //   npm run seed            seeds only if the database has no users
-//   npm run seed -- --force wipes ALL SureFix collections and reseeds
+//   npm run seed -- --force wipes ALL Handyman collections and reseeds
 //
 // Every demo account uses the password "password123".
 const mongoose = require('mongoose');
@@ -48,7 +48,7 @@ async function run() {
     return;
   }
 
-  console.log('Wiping SureFix collections…');
+  console.log('Wiping Handyman collections…');
   await Promise.all([User, Job, Tool, Rental, Message, Notification, Kyc, Report, Transaction, PaymentAccount, WalletRequest].map((M) => M.deleteMany({})));
 
   // ----------------------------------------------------------------- users
@@ -94,7 +94,7 @@ async function run() {
     }),
     tech({
       name: 'Farhan Qureshi', email: 'tech7@demo.com', phone: '0300-1234509', city: 'Lahore',
-      headline: 'Electrician (new to SureFix)', skills: ['electrical'],
+      headline: 'Electrician (new to Handyman)', skills: ['electrical'],
       bio: 'Wiring, DB boxes, UPS and solar inverter installation.', experienceYears: 2, hourlyRate: 1000
     }),
     tech({
@@ -299,7 +299,7 @@ async function run() {
       const byWallet = i % 3 !== 2;
       const completedAt = ago((daysAgo - 1) * DAY);
       const job = add({
-        client: client._id, title: work.titles[i % work.titles.length], description: 'Completed through SureFix.', category,
+        client: client._id, title: work.titles[i % work.titles.length], description: 'Completed through Handyman.', category,
         budget: price, city: client.city, status: 'completed', stage: 'done', assignedTechnician: t._id, agreedPrice: price,
         hiredAt: ago(daysAgo * DAY - 2 * HOUR), doneAt: completedAt, completedAt, createdAt: ago(daysAgo * DAY),
         payment: byWallet ? walletPay(price, 'released', { settledAt: completedAt }) : cashPay(price, 'cash_paid', { settledAt: completedAt }),
@@ -437,10 +437,10 @@ async function run() {
   // ---------------------------------------- company accounts & wallet requests
   // Demo details: an admin replaces them in Payments → Company accounts.
   const [meezan, jazzcash, easypaisa] = await PaymentAccount.create([
-    { kind: 'bank', provider: 'Meezan Bank', accountTitle: 'SureFix Services', accountNumber: '0101-0104567890', iban: 'PK36MEZN0001010104567890',
+    { kind: 'bank', provider: 'Meezan Bank', accountTitle: 'Handyman Services', accountNumber: '0101-0104567890', iban: 'PK36MEZN0001010104567890',
       instructions: 'Demo account. Use your name as the transfer reference.', order: 1 },
-    { kind: 'mobile_wallet', provider: 'JazzCash', accountTitle: 'SureFix Services', accountNumber: '0300-1112233', order: 2 },
-    { kind: 'mobile_wallet', provider: 'Easypaisa', accountTitle: 'SureFix Services', accountNumber: '0345-4445566', order: 3 }
+    { kind: 'mobile_wallet', provider: 'JazzCash', accountTitle: 'Handyman Services', accountNumber: '0300-1112233', order: 2 },
+    { kind: 'mobile_wallet', provider: 'Easypaisa', accountTitle: 'Handyman Services', accountNumber: '0345-4445566', order: 3 }
   ]);
   const snap = (a) => ({ method: a.kind, provider: a.provider, accountTitle: a.accountTitle, accountNumber: a.accountNumber });
   const dep = (user, account, amount, tx, at, extra = {}) => ({

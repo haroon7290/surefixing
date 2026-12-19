@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../kit.dart';
 import '../../routes.dart';
 
-/// Everything SureFix has told the user, newest first.
+/// Everything Handyman has told the user, newest first.
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 

@@ -1,4 +1,4 @@
-# SureFix backend (Express + Socket.IO)
+# Handyman backend (Express + Socket.IO)
 FROM node:22-alpine
 WORKDIR /app
 ENV NODE_ENV=production

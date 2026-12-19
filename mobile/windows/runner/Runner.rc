@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "SureFix" "\0"
-            VALUE "FileDescription", "SureFix" "\0"
+            VALUE "CompanyName", "Handyman" "\0"
+            VALUE "FileDescription", "Handyman" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "surefix" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 SureFix. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Handyman. All rights reserved." "\0"
             VALUE "OriginalFilename", "surefix.exe" "\0"
-            VALUE "ProductName", "SureFix" "\0"
+            VALUE "ProductName", "Handyman" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

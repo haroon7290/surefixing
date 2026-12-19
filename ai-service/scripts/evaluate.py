@@ -54,7 +54,7 @@ def main():
     C.MODEL = model
 
     print("\nCategory accuracy           hand-written only   hand-written + public")
-    for name, a, b in (("SureFix held-out (36)", hand_only[0], combined[0]),
+    for name, a, b in (("Handyman held-out (36)", hand_only[0], combined[0]),
                        (f"Public test ({len(public_test)})", hand_only[1], combined[1])):
         print(f"{name:<28}{a[0]:>4}/{a[1]:<4}({a[0] / a[1]:.1%})   {b[0]:>4}/{b[1]:<4}({b[0] / b[1]:.1%})")
     print("\nPer class, held-out:   ", held_pc)

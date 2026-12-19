@@ -53,7 +53,7 @@ class _ChatViewState extends State<ChatView> {
   String get _me => Session.instance.user?.id ?? '';
 
   /// Whether a message is on "my" side: mine, or (admins in a support
-  /// chat) written by anyone on the SureFix team.
+  /// chat) written by anyone on the Handyman team.
   bool _mine(Message m) => m.senderId == _me || (_t.isSupport && _t.asTeam && m.fromSupport);
 
   /// Whether a message came from the other side of this conversation.
@@ -192,10 +192,10 @@ class _ChatViewState extends State<ChatView> {
       body = _t.isSupport
           ? EmptyState(
               icon: AppIcons.help,
-              title: _t.asTeam ? 'Message ${_t.otherName.split(' ').first} as SureFix' : 'How can we help?',
+              title: _t.asTeam ? 'Message ${_t.otherName.split(' ').first} as Handyman' : 'How can we help?',
               message: _t.asTeam
-                  ? 'They will see your messages from "SureFix Support", not from you.${_t.about.isEmpty ? '' : ' Your first message is marked "Re: ${_t.about}".'}'
-                  : 'Ask about payments, verification, a job or anything else. The SureFix team replies here.',
+                  ? 'They will see your messages from "Handyman Support", not from you.${_t.about.isEmpty ? '' : ' Your first message is marked "Re: ${_t.about}".'}'
+                  : 'Ask about payments, verification, a job or anything else. The Handyman team replies here.',
             )
           : EmptyState(
               icon: AppIcons.chat,
@@ -248,11 +248,11 @@ class _ChatViewState extends State<ChatView> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                       Text(ChatTarget.supportName, style: context.text.titleMedium),
-                      Text('The SureFix team', style: context.text.bodySmall),
+                      Text('The Handyman team', style: context.text.bodySmall),
                     ]),
                   ),
                 ])
-              : PersonRow(name: _t.otherName, image: _t.otherAvatar, subtitle: _t.isSupport ? 'Support conversation · they see you as SureFix Support' : subject, size: 42),
+              : PersonRow(name: _t.otherName, image: _t.otherAvatar, subtitle: _t.isSupport ? 'Support conversation · they see you as Handyman Support' : subject, size: 42),
         )
       else if (_t.isSupport)
         Container(
@@ -264,7 +264,7 @@ class _ChatViewState extends State<ChatView> {
             Gap.w8,
             Expanded(
               child: Text(
-                _t.asTeam ? 'You are writing as SureFix Support${_t.about.isEmpty ? '' : ' · Re: ${_t.about}'}' : 'Official SureFix team',
+                _t.asTeam ? 'You are writing as Handyman Support${_t.about.isEmpty ? '' : ' · Re: ${_t.about}'}' : 'Official Handyman team',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.labelMedium!.copyWith(color: c.ink),

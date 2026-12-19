@@ -492,7 +492,7 @@ class _Bento extends StatelessWidget {
         Text('Your money waits\nuntil the job is done.', style: context.text.headlineLarge!.copyWith(color: c.onHero)),
         Gap.h12,
         Text(
-          'Pay into the SureFix Wallet when you hire. The technician sees the money is there, but only receives it when you confirm the work. Cancelled before it starts? It comes straight back.',
+          'Pay into the Handyman Wallet when you hire. The technician sees the money is there, but only receives it when you confirm the work. Cancelled before it starts? It comes straight back.',
           style: context.text.bodyLarge!.copyWith(color: c.onHeroMuted, fontSize: 15.5),
         ),
         Gap.h24,
@@ -519,7 +519,7 @@ class _Bento extends StatelessWidget {
     ];
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const SectionHead(eyebrow: 'Why SureFix', title: 'Built so both sides\ncan trust the deal.'),
+      const SectionHead(eyebrow: 'Why Handyman', title: 'Built so both sides\ncan trust the deal.'),
       if (wide)
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(flex: 5, child: escrow),

@@ -92,8 +92,8 @@ class _WalletScreenState extends State<WalletScreen> {
                 for (final (icon, text) in [
                   (AppIcons.bank, 'Add money: send it to one of our accounts, then enter the amount and the transaction ID. Our team checks it and adds it to your wallet.'),
                   (AppIcons.withdraw, 'Withdraw: enter your bank or mobile wallet account. The amount is set aside at once and sent to you after a quick check.'),
-                  (AppIcons.lock, 'When you hire or rent with the wallet, the money is held by SureFix and released only when the job is confirmed or the tool returned.'),
-                  (AppIcons.payments, 'SureFix keeps a ${w.feePercent.round()}% service fee from released payments.'),
+                  (AppIcons.lock, 'When you hire or rent with the wallet, the money is held by Handyman and released only when the job is confirmed or the tool returned.'),
+                  (AppIcons.payments, 'Handyman keeps a ${w.feePercent.round()}% service fee from released payments.'),
                 ])
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 6),
@@ -152,7 +152,7 @@ class TxnList extends StatelessWidget {
           Builder(builder: (context) {
             final t = items[i];
             final (title, icon) = txnInfo(t.type);
-            final who = showUser ? (t.user?.name ?? 'SureFix') : null;
+            final who = showUser ? (t.user?.name ?? 'Handyman') : null;
             final detail = [
               if (who != null) who,
               if (t.ref.isNotEmpty) t.ref,
@@ -623,13 +623,13 @@ Future<String?> choosePayment(
               ]),
             ),
             Gap.h16,
-            option('wallet', AppIcons.shield, 'SureFix Wallet', 'Balance ${money(balance)}', badge: const Pill('Protected', tone: Tone.success)),
+            option('wallet', AppIcons.shield, 'Handyman Wallet', 'Balance ${money(balance)}', badge: const Pill('Protected', tone: Tone.success)),
             option('cash', AppIcons.cash, 'Cash', 'Pay in person'),
             Text(method == 'wallet' ? walletNote : cashNote, style: context.text.bodyMedium!.copyWith(fontSize: 13.5)),
             if (method == 'wallet' && short > 0) ...[
               Gap.h12,
               Notice(
-                'You need ${money(short)} more in your wallet. Send it to a SureFix account and add the transaction ID — it is added once our team checks it. Or choose cash.',
+                'You need ${money(short)} more in your wallet. Send it to a Handyman account and add the transaction ID — it is added once our team checks it. Or choose cash.',
                 tone: Tone.warning,
                 action: Btn('Add money', kind: BtnKind.dark, size: BtnSize.sm, onPressed: () => showDeposit(context, suggested: short)),
               ),

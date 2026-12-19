@@ -134,7 +134,7 @@ class _KycScreenState extends State<KycScreen> {
           'pending' => const Notice('An admin is checking your documents. This usually takes less than a day.', title: 'Under review', tone: Tone.info, icon: AppIcons.hourglass),
           'rejected' => Notice(kyc!.rejectionReason.isEmpty ? 'Please check your details and submit again.' : '${kyc.rejectionReason} Please fix this and submit again.',
               title: 'Verification was not approved', tone: Tone.danger),
-          _ => const Notice('Verified members rank higher in search and AI matching, and customers trust them more. Your documents are only ever seen by SureFix admins.',
+          _ => const Notice('Verified members rank higher in search and AI matching, and customers trust them more. Your documents are only ever seen by Handyman admins.',
               title: 'Earn the verified seal', tone: Tone.brand, icon: AppIcons.verified),
         },
         Gap.h16,

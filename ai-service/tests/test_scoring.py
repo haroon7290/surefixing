@@ -59,7 +59,7 @@ def test_bid_ranking_prices_and_notes():
 
 def test_notes_for_new_unavailable_or_distant_technicians():
     r = scoring.score_one({"ratingCount": 0, "isAvailable": False, "city": "Karachi"}, {"city": "Lahore"})
-    assert "New on SureFix — no reviews yet" in r["notes"]
+    assert "New on Handyman — no reviews yet" in r["notes"]
     assert "Currently unavailable" in r["notes"]
     assert any("outside your city" in n for n in r["notes"])
 

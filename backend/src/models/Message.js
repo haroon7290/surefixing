@@ -5,8 +5,8 @@ const mongoose = require('mongoose');
 //     bid on / was requested for / is assigned to the job;
 //   (tool, customer, supplier) — questions before renting or buying, then
 //     arranging pickup, delivery and return;
-//   (support, user) — a user and the SureFix team. Any admin can write or
-//     reply; the user only ever sees "SureFix Support". Messages from the
+//   (support, user) — a user and the Handyman team. Any admin can write or
+//     reply; the user only ever sees "Handyman Support". Messages from the
 //     user have no recipient (the whole team receives them).
 // Every message belongs to exactly one job, tool or support thread.
 const messageSchema = new mongoose.Schema(

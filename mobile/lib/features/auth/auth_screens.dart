@@ -192,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Btn('Log in', size: BtnSize.lg, expand: true, loading: _busy, onPressed: _submit),
               ]),
             ),
-            _SwitchLine('New to SureFix?', 'Create an account', () {
+            _SwitchLine('New to Handyman?', 'Create an account', () {
               SiteNav.signupRole = null;
               SiteNav.select('register');
             }),
@@ -260,7 +260,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     try {
       await Session.instance.register(name: _name.text, email: _email.text, password: _password.text, role: _role, phone: _phone.text, city: _city ?? '');
       TextInput.finishAutofillContext();
-      toastOk('Welcome to SureFix!');
+      toastOk('Welcome to Handyman!');
     } on VerificationNeeded catch (v) {
       TextInput.finishAutofillContext();
       if (mounted) setState(() => _verify = v);
@@ -277,7 +277,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final c = context.colors;
     return _AuthLayout(
       title: 'Create your account',
-      subtitle: 'Free to join. Choose how you will use SureFix.',
+      subtitle: 'Free to join. Choose how you will use Handyman.',
       children: [
         for (final (key, title, body, icon) in _roles)
           Padding(
@@ -432,9 +432,9 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
       } else {
         await Session.instance.verifyCode(_v.email, _code.text);
       }
-      toastOk('Email confirmed. Welcome to SureFix!');
+      toastOk('Email confirmed. Welcome to Handyman!');
     } on VerificationNeeded {
-      if (mounted) setState(() => _error = 'Not confirmed yet. Open the link in the email from SureFix, then tap Continue.');
+      if (mounted) setState(() => _error = 'Not confirmed yet. Open the link in the email from Handyman, then tap Continue.');
     } catch (e) {
       if (mounted) setState(() => _error = errorText(e));
     } finally {
@@ -466,7 +466,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
   @override
   Widget build(BuildContext context) => _AuthLayout(
         title: 'Confirm your email',
-        subtitle: _v.byLink ? 'One last step before you can use SureFix.' : 'Type the 6-digit code we emailed you.',
+        subtitle: _v.byLink ? 'One last step before you can use Handyman.' : 'Type the 6-digit code we emailed you.',
         children: [
           if (_error != null) ...[Notice(_error!, tone: Tone.danger), Gap.h16],
           if (_info != null) ...[Notice(_info!, tone: Tone.success), Gap.h16],
@@ -580,7 +580,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         subtitle: 'We sent a link to choose a new password.',
         children: [
           Notice(
-            'If ${_email.text.trim()} has a SureFix account, an email from SureFix is on its way. Open the link, choose a new password, then log in with it. '
+            'If ${_email.text.trim()} has a Handyman account, an email from Handyman is on its way. Open the link, choose a new password, then log in with it. '
             'No email after a few minutes? Check your spam folder.',
             tone: Tone.success,
           ),

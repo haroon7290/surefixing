@@ -333,7 +333,7 @@ function explain(t, c, w, ctx, mode) {
 
   const n = Number(t.ratingCount) || 0;
   if (n > 0 && Number(t.rating) >= 4) add('rating', `Rated ${Number(t.rating).toFixed(1)}★ by ${n} client${n === 1 ? '' : 's'}`);
-  if (n === 0) notes.push('New on SureFix — no reviews yet');
+  if (n === 0) notes.push('New on Handyman — no reviews yet');
 
   const assigned = Number(t.jobsAssigned) || 0;
   const completed = Number(t.jobsCompleted) || 0;

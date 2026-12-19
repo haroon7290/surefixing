@@ -64,8 +64,8 @@ async function sendVerifyCode(user) {
   await user.save();
   await mailer.send({
     to: user.email,
-    subject: 'Confirm your SureFix email',
-    text: `Hi ${user.name},\n\nYour SureFix verification code is ${code}. It expires in ${config.resetCodeMinutes} minutes.\n\nIf you didn't sign up, you can ignore this email.`
+    subject: 'Confirm your Handyman email',
+    text: `Hi ${user.name},\n\nYour Handyman verification code is ${code}. It expires in ${config.resetCodeMinutes} minutes.\n\nIf you didn't sign up, you can ignore this email.`
   });
   const answer = { minutes: config.resetCodeMinutes, emailed: mailer.emailEnabled() };
   if (!mailer.emailEnabled() && !config.isProd) answer.devCode = code;
@@ -123,7 +123,7 @@ router.post('/resend-verification', [emailField(), body('password').optional().i
 });
 
 // Firebase sign-in: the app signs in (or signs up) with Firebase and sends
-// the ID token here; the answer is a normal SureFix session.
+// the ID token here; the answer is a normal Handyman session.
 //   { idToken }                                   existing account
 //   { idToken, profile: { name, role, phone?, city? } }   new account
 // An existing account with the same email is linked only when Firebase has
@@ -163,7 +163,7 @@ router.post(
     if (!user) {
       const profile = req.body.profile;
       if (!profile?.name || !profile?.role) {
-        return res.status(404).json({ error: 'Finish creating your SureFix account', code: 'needs_profile' });
+        return res.status(404).json({ error: 'Finish creating your Handyman account', code: 'needs_profile' });
       }
       if (!email) throw badRequest('Your account has no email address');
       user = await User.create({
@@ -209,7 +209,7 @@ router.post(
       } catch (_err) {
         return res.status(503).json({ error: "Couldn't check your password right now. Please try again." });
       }
-      if (uid === undefined) return res.status(409).json({ error: 'Please update SureFix to sign in.', code: 'use_firebase' });
+      if (uid === undefined) return res.status(409).json({ error: 'Please update Handyman to sign in.', code: 'use_firebase' });
       if (!uid || uid.uid !== user.firebaseUid) return res.status(401).json({ error: 'Invalid email or password' });
       if (!uid.verified) return res.status(403).json(unverified(email, 'link'));
       if (!user.emailVerified) {
@@ -278,8 +278,8 @@ router.post('/forgot-password', [emailField()], validate, async (req, res) => {
 
   await mailer.send({
     to: user.email,
-    subject: 'Your SureFix password reset code',
-    text: `Hi ${user.name},\n\nYour SureFix reset code is ${code}. It expires in ${config.resetCodeMinutes} minutes.\n\nIf you didn't ask for this, you can ignore this email.`
+    subject: 'Your Handyman password reset code',
+    text: `Hi ${user.name},\n\nYour Handyman reset code is ${code}. It expires in ${config.resetCodeMinutes} minutes.\n\nIf you didn't ask for this, you can ignore this email.`
   });
   if (!mailer.emailEnabled() && !config.isProd) answer.devCode = code;
   res.json(answer);

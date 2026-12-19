@@ -3,24 +3,24 @@ library;
 
 const faqs = [
   (
-    'How does SureFix work?',
+    'How does Handyman work?',
     'Describe what needs fixing and post it as a job. Verified technicians nearby send you quotes; our AI ranks them and explains why each one fits. '
         'Pick one, follow their progress live, and confirm when the work is done.'
   ),
   (
     'How do payments and escrow work?',
-    'When you hire with the SureFix Wallet, the agreed price moves into escrow: it leaves your wallet but is not paid to the technician yet. '
+    'When you hire with the Handyman Wallet, the agreed price moves into escrow: it leaves your wallet but is not paid to the technician yet. '
         'It is released only when you confirm the job is complete. If the job is cancelled before work starts, or the technician withdraws, you get it all back. '
         'You can also choose to pay cash in person.'
   ),
   (
     'What if the work is finished but I am not happy?',
-    'Do not confirm the job. Use "Report a problem" on the job page and the SureFix team will review it; they can refund your payment or release it to the technician. '
+    'Do not confirm the job. Use "Report a problem" on the job page and the Handyman team will review it; they can refund your payment or release it to the technician. '
         'If you do nothing for 72 hours after the technician marks the work finished, they may close the job themselves.'
   ),
   (
     'What does it cost?',
-    'Posting jobs and getting quotes is free. SureFix keeps a 10% service fee from wallet payments when a job or rental completes; technicians and suppliers see exactly what they will receive before they accept. '
+    'Posting jobs and getting quotes is free. Handyman keeps a 10% service fee from wallet payments when a job or rental completes; technicians and suppliers see exactly what they will receive before they accept. '
         'Cash payments have no fee.'
   ),
   (
@@ -31,27 +31,27 @@ const faqs = [
   (
     'How are technicians verified?',
     'Technicians and suppliers submit a government ID and a selfie. An admin reviews them, and approved accounts show a blue verified seal. '
-        'Ratings and reviews come only from customers whose job was completed through SureFix.'
+        'Ratings and reviews come only from customers whose job was completed through Handyman.'
   ),
   (
     'How do I add money or withdraw it?',
-    'Wallet → Add money shows SureFix\'s bank and mobile-wallet accounts. Send the money from your banking app, then enter the amount and the transaction ID (a screenshot helps). Our team checks it against the statement and adds it to your wallet. '
+    'Wallet → Add money shows Handyman\'s bank and mobile-wallet accounts. Send the money from your banking app, then enter the amount and the transaction ID (a screenshot helps). Our team checks it against the statement and adds it to your wallet. '
         'To withdraw, enter your own account and the amount: it is set aside at once and sent to you after a quick check. If anything is wrong you are told why and the money comes back.'
   ),
 ];
 
 const termsSections = [
   (
-    'Using SureFix',
-    'SureFix connects customers with independent technicians and tool suppliers. You must give accurate information, keep your password private, and use the marketplace lawfully and respectfully.'
+    'Using Handyman',
+    'Handyman connects customers with independent technicians and tool suppliers. You must give accurate information, keep your password private, and use the marketplace lawfully and respectfully.'
   ),
   (
     'Jobs and quotes',
-    'A quote is an offer to do the described work for the stated price. Hiring a technician creates an agreement between the customer and that technician. Either side may withdraw before work starts; after that, problems go through SureFix support.'
+    'A quote is an offer to do the described work for the stated price. Hiring a technician creates an agreement between the customer and that technician. Either side may withdraw before work starts; after that, problems go through Handyman support.'
   ),
   (
     'Payments',
-    'Wallet payments are held in escrow and released when the customer confirms completion, when an admin resolves a dispute, or when the customer has not responded 72 hours after the work was marked finished. SureFix keeps a service fee from released payments. Money enters the wallet when an admin confirms a transfer to a SureFix account, and leaves it by withdrawal to the user\'s own account.'
+    'Wallet payments are held in escrow and released when the customer confirms completion, when an admin resolves a dispute, or when the customer has not responded 72 hours after the work was marked finished. Handyman keeps a service fee from released payments. Money enters the wallet when an admin confirms a transfer to a Handyman account, and leaves it by withdrawal to the user\'s own account.'
   ),
   (
     'Tool rentals',

@@ -5,7 +5,7 @@ import '../../kit.dart';
 
 /// The invoice for a rental or purchase: who sells to whom, what for, every
 /// charge (rent or price, delivery, deposit, late fee, refunds), how it was
-/// paid and, for the supplier, SureFix's fee and what they receive.
+/// paid and, for the supplier, Handyman's fee and what they receive.
 class RentalInvoice extends StatelessWidget {
   final Rental rental;
   final bool forSupplier;
@@ -43,7 +43,7 @@ class RentalInvoice extends StatelessWidget {
   /// Plain-text copy, to paste in a message or email.
   String asText() {
     final lines = <String>[
-      'SureFix invoice ${r.invoiceNo}',
+      'Handyman invoice ${r.invoiceNo}',
       'Date: ${longDate(r.createdAt)}',
       '$_kind: ${r.tool.name}',
       'Supplier: ${r.supplier.name}',
@@ -56,7 +56,7 @@ class RentalInvoice extends StatelessWidget {
       if (_late > 0) 'Late fee (${plural(r.lateDays, 'day')}): ${money(_late)}',
       if (_early > 0) 'Returned early (${plural(r.usedDays, 'day')} used): -${money(_early)} ${r.payment.isWallet ? 'refunded' : 'not charged'}',
       if (_returned) 'Total cost: ${money(_finalCost)}',
-      'Paid by: ${r.payment.isWallet ? 'SureFix Wallet' : 'Cash'} (${paymentStatus(r.payment.status).$1})',
+      'Paid by: ${r.payment.isWallet ? 'Handyman Wallet' : 'Cash'} (${paymentStatus(r.payment.status).$1})',
     ];
     return lines.join('\n');
   }
@@ -164,13 +164,13 @@ class RentalInvoice extends StatelessWidget {
         if (_closedEarly && p.refunded) item('Refunded in full', '− ${money(_subtotal + r.deposit)}', color: c.success),
 
         section('Payment'),
-        KV('Method', p.isWallet ? 'SureFix Wallet' : 'Cash, paid to the supplier'),
+        KV('Method', p.isWallet ? 'Handyman Wallet' : 'Cash, paid to the supplier'),
         KV('Status', pay.$1),
         if (p.heldAt != null) KV('Paid into escrow', dateTime(p.heldAt)),
         if (p.settledAt != null) KV(p.refunded ? 'Refunded' : (p.isWallet ? 'Released to the supplier' : 'Settled'), dateTime(p.settledAt)),
         if (forSupplier && p.isWallet && p.fee > 0) ...[
           Divider(color: c.line),
-          item('SureFix service fee', '− ${money(p.fee)}', detail: 'On ${money(p.amount)}'),
+          item('Handyman service fee', '− ${money(p.fee)}', detail: 'On ${money(p.amount)}'),
           if (_late > 0) item('Late fee to you', money(_late)),
           item(p.released ? 'You received' : 'You receive', money(p.net + _late), strong: true, color: c.success),
         ],

@@ -84,7 +84,7 @@ class User {
   bool get isSupplier => role == 'supplier';
   bool get isAdmin => role == 'admin';
 
-  /// The SureFix team, as users see it in support chats.
+  /// The Handyman team, as users see it in support chats.
   bool get isSupport => role == 'support';
   bool get verified => kycStatus == 'approved';
   bool get suspended => status == 'suspended';

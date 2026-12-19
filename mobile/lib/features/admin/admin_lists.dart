@@ -78,7 +78,7 @@ class _AdminKycScreenState extends State<AdminKycScreen> {
                                   subtitle: [roleLabels[k.user.role] ?? k.user.role, k.user.email].join('  ·  '),
                                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                                     RoundBtn(AppIcons.chat,
-                                        tooltip: 'Message as SureFix Support',
+                                        tooltip: 'Message as Handyman Support',
                                         size: 36,
                                         onPressed: () => openSupportChat(context, userId: k.user.id, name: k.user.name, avatar: k.user.avatar, about: 'Identity verification')),
                                     Gap.w8,

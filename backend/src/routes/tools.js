@@ -277,7 +277,7 @@ router.post(
   }
 );
 
-// Buy the tool outright, paid once: from the wallet (held by SureFix until
+// Buy the tool outright, paid once: from the wallet (held by Handyman until
 // the tool is handed over) or in cash on handover. Delivery costs extra.
 router.post('/:id/purchase', authRequired, requestValidators, validate, async (req, res) => {
   const tool = await loadRentable(req, 'buy');

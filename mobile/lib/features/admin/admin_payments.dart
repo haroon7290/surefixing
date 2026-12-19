@@ -192,7 +192,7 @@ class _RequestCard extends StatelessWidget {
           ),
           if (u != null) ...[
             RoundBtn(AppIcons.chat,
-                tooltip: 'Message as SureFix Support',
+                tooltip: 'Message as Handyman Support',
                 size: 36,
                 onPressed: () => openSupportChat(context,
                     userId: u.id, name: u.name, avatar: u.avatar, about: r.isDeposit ? 'Deposit ${r.transactionId} (${money(r.amount)})' : 'Withdrawal of ${money(r.amount)}')),
@@ -441,7 +441,7 @@ Future<bool> showAccountForm(BuildContext context, BankAccount? account) async {
           Gap.h16,
           Field(label: kind == 'bank' ? 'Bank' : 'Wallet', hint: kind == 'bank' ? 'Meezan Bank' : 'JazzCash', controller: provider, validator: minLength(2, 'Enter the name')),
           Gap.h16,
-          Field(label: 'Account title', hint: 'SureFix Services', controller: title, validator: minLength(2, 'Enter the account title')),
+          Field(label: 'Account title', hint: 'Handyman Services', controller: title, validator: minLength(2, 'Enter the account title')),
           Gap.h16,
           Field(label: kind == 'bank' ? 'Account number' : 'Mobile number', controller: number, validator: minLength(4, 'Enter the number')),
           if (kind == 'bank') ...[Gap.h16, Field(label: 'IBAN', controller: iban, optional: true)],

@@ -11,7 +11,7 @@ class _Data {
 }
 
 /// The admin's control room: what needs attention, how the marketplace is
-/// doing, and what SureFix has earned.
+/// doing, and what Handyman has earned.
 class AdminOverview extends StatefulWidget {
   const AdminOverview({super.key});
 
@@ -128,7 +128,7 @@ class _AdminOverviewState extends State<AdminOverview> {
 
           final breakdown = Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text('Who is on SureFix', style: context.text.titleMedium),
+              Text('Who is on Handyman', style: context.text.titleMedium),
               Gap.h12,
               SegmentBar(segments: [
                 Segment('Customers', dbl(roles['client']), const Color(0xFF2E7BE8)),

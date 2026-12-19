@@ -4,7 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-/// Window width at which SureFix switches from the phone layout (floating
+/// Window width at which Handyman switches from the phone layout (floating
 /// dock, stacked screens) to the website layout (sidebar or site header,
 /// multi-column pages). Applies to any wide window: browser, desktop app or
 /// a tablet in landscape.

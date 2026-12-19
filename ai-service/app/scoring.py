@@ -201,7 +201,7 @@ def explain(t: Dict[str, Any], c: Dict[str, float], w: Dict[str, float], ctx: Di
     if n > 0 and rating >= 4:
         add("rating", f"Rated {rating:.1f}★ by {n} client{'' if n == 1 else 's'}")
     if n == 0:
-        notes.append("New on SureFix — no reviews yet")
+        notes.append("New on Handyman — no reviews yet")
 
     assigned = int(_num(t.get("jobsAssigned")))
     completed = int(_num(t.get("jobsCompleted")))

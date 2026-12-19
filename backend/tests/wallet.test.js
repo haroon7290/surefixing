@@ -34,9 +34,9 @@ describe('wallet, rentals and purchases in escrow', () => {
     const admin = await makeUser('admin');
     await renter.api('post', '/api/admin/payment-accounts').send({ provider: 'X', accountTitle: 'Y', accountNumber: '1234' }).expect(403);
     const account = (
-      await admin.api('post', '/api/admin/payment-accounts').send({ kind: 'bank', provider: 'Meezan Bank', accountTitle: 'SureFix', accountNumber: '0101-0104567890' })
+      await admin.api('post', '/api/admin/payment-accounts').send({ kind: 'bank', provider: 'Meezan Bank', accountTitle: 'Handyman', accountNumber: '0101-0104567890' })
     ).body;
-    const hidden = (await admin.api('post', '/api/admin/payment-accounts').send({ provider: 'Old Bank', accountTitle: 'SureFix', accountNumber: '9999', active: false })).body;
+    const hidden = (await admin.api('post', '/api/admin/payment-accounts').send({ provider: 'Old Bank', accountTitle: 'Handyman', accountNumber: '9999', active: false })).body;
     const listed = (await renter.api('get', '/api/wallet/accounts')).body.map((a) => a._id);
     expect(listed).toContain(account._id);
     expect(listed).not.toContain(hidden._id);

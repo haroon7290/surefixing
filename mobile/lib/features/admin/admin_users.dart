@@ -149,7 +149,7 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                                           _ => _setStatus(u, v),
                                         },
                                         itemBuilder: (_) => [
-                                          if (!u.isAdmin) const PopupMenuItem(value: 'message', child: Text('Message as SureFix Support')),
+                                          if (!u.isAdmin) const PopupMenuItem(value: 'message', child: Text('Message as Handyman Support')),
                                           if (public) const PopupMenuItem(value: 'profile', child: Text('View public profile')),
                                           u.suspended
                                               ? const PopupMenuItem(value: 'active', child: Text('Reactivate account'))

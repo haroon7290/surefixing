@@ -169,7 +169,7 @@ class EstimateBox extends StatelessWidget {
             Text('${money(estimate.low)} – ${money(estimate.high)}', style: context.text.titleLarge),
             Gap.h2,
             Text(
-              estimate.fromHistory ? 'Based on ${plural(estimate.samples, 'recent job')} on SureFix' : 'Guide range — quotes depend on the work',
+              estimate.fromHistory ? 'Based on ${plural(estimate.samples, 'recent job')} on Handyman' : 'Guide range — quotes depend on the work',
               style: context.text.bodySmall!.copyWith(fontSize: 11.5),
             ),
           ]),
@@ -294,7 +294,7 @@ class PaymentSummary extends StatelessWidget {
     final explain = switch (p.status) {
       'held' => forTechnician
           ? 'The client has paid. ${money(p.net)} is released to your wallet when they confirm the job.'
-          : 'Your payment is held safely by SureFix and only released when you confirm the job is done.',
+          : 'Your payment is held safely by Handyman and only released when you confirm the job is done.',
       'released' => forTechnician ? '${money(p.net)} was added to your wallet.' : 'Payment was released to the technician.',
       'refunded' => forTechnician ? 'The payment went back to the client.' : '${money(p.amount)} was returned to your wallet.',
       'cash_due' => forTechnician ? 'The client pays you ${money(p.amount)} in cash when the work is done.' : 'Pay the technician ${money(p.amount)} in cash when the work is done.',
@@ -308,7 +308,7 @@ class PaymentSummary extends StatelessWidget {
           Gap.w12,
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(p.isWallet ? 'SureFix Wallet' : 'Cash', style: context.text.titleSmall),
+              Text(p.isWallet ? 'Handyman Wallet' : 'Cash', style: context.text.titleSmall),
               Text(status.$1, style: context.text.bodySmall),
             ]),
           ),
@@ -320,7 +320,7 @@ class PaymentSummary extends StatelessWidget {
           const Divider(),
           Gap.h4,
           KV('Job price', money(p.amount)),
-          KV('SureFix fee', '− ${money(p.fee)}'),
+          KV('Handyman fee', '− ${money(p.fee)}'),
           KV('You receive', money(p.net), strong: true),
         ],
       ]),

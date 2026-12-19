@@ -171,15 +171,15 @@ router.get('/unread-count', authRequired, async (req, res) => {
   res.json({ count });
 });
 
-// ---- support conversations (a user ↔ the SureFix team). Declared before /:jobId.
+// ---- support conversations (a user ↔ the Handyman team). Declared before /:jobId.
 //
 //   user:   GET/POST /support, POST /support/read
 //   admin:  GET/POST /support/:userId, POST /support/:userId/read
 //
-// Admins appear to the user as "SureFix Support": their id is replaced by
+// Admins appear to the user as "Handyman Support": their id is replaced by
 // "support" and their name is never sent to the user.
 
-const SUPPORT = { id: 'support', name: 'SureFix Support', avatar: '', role: 'support' };
+const SUPPORT = { id: 'support', name: 'Handyman Support', avatar: '', role: 'support' };
 
 function supportPayload(msg, forTeam, extra = {}) {
   const fromSupport = !sameId(msg.sender, msg.support);
@@ -205,16 +205,16 @@ async function supportUser(id) {
   if (!mongoose.isValidObjectId(id)) throw notFound('User not found');
   const user = await User.findById(id).select('name avatar role email status');
   if (!user) throw notFound('User not found');
-  if (user.role === 'admin') throw badRequest('Admins talk to each other outside SureFix');
+  if (user.role === 'admin') throw badRequest('Admins talk to each other outside Handyman');
   return user;
 }
 
 function adminOnly(req) {
-  if (req.user.role !== 'admin') throw forbidden('Only the SureFix team can do this');
+  if (req.user.role !== 'admin') throw forbidden('Only the Handyman team can do this');
 }
 
 function notAdmin(req) {
-  if (req.user.role === 'admin') throw badRequest('Open a user to message them as SureFix Support');
+  if (req.user.role === 'admin') throw badRequest('Open a user to message them as Handyman Support');
 }
 
 // Inbox rows: the user's own support thread, or (admins) one per user.
@@ -278,7 +278,7 @@ async function sendSupport(req, res, userId, fromTeam) {
       text,
       image: req.file ? req.file.filename : ''
     });
-    // The user's devices: from "SureFix Support". Every admin: the real sender.
+    // The user's devices: from "Handyman Support". Every admin: the real sender.
     realtime.emit(user._id, 'message:new', supportPayload(msg, false, { senderName: fromTeam ? SUPPORT.name : user.name }));
     realtime.emitRole('admin', 'message:new', supportPayload(msg, true, { senderName: fromTeam ? req.user.name : user.name, supportName: user.name }));
     res.status(201).json(supportPayload(msg, fromTeam));

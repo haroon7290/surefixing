@@ -217,7 +217,7 @@ router.patch(
     user.status = req.body.status;
     await user.save();
     if (user.status === 'suspended') realtime.disconnectUser(user._id);
-    else await notify(user._id, 'account', 'Account reactivated', 'Your SureFix account is active again.');
+    else await notify(user._id, 'account', 'Account reactivated', 'Your Handyman account is active again.');
     res.json(user.toPrivateJSON());
   }
 );
@@ -339,7 +339,7 @@ router.post(
   validate,
   async (req, res) => {
     const job = await loadById(Job, req.params.id, 'Job');
-    const note = req.body.note || 'Resolved by SureFix support';
+    const note = req.body.note || 'Resolved by Handyman support';
     if (req.body.action === 'refund') await jobs.cancel(job, req.user, note, { technicianAtFault: Boolean(req.body.technicianAtFault) });
     else await jobs.complete(job, req.user, note);
     res.json(job);

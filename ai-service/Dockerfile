@@ -1,4 +1,4 @@
-# SureFix AI service (FastAPI)
+# Handyman AI service (FastAPI)
 FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
