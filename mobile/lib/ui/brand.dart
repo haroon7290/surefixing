@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 
-/// The SureFix mark: a hex nut with a tick, on a safety-orange tile.
+/// The Handyman mark: a hex nut with a tick, on a safety-orange tile.
 class BrandMark extends StatelessWidget {
   final double size;
   const BrandMark({super.key, this.size = 36});
@@ -77,7 +77,7 @@ class BrandLogo extends StatelessWidget {
     final c = context.colors;
     final ink = onDark ? AppColors.light.canvas : c.ink;
     return Semantics(
-      label: 'SureFix',
+      label: 'Handyman',
       excludeSemantics: true,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         BrandMark(size: size),
@@ -85,8 +85,8 @@ class BrandLogo extends StatelessWidget {
           SizedBox(width: size * 0.3),
           Text.rich(
             TextSpan(children: [
-              TextSpan(text: 'Sure', style: TextStyle(color: ink)),
-              TextSpan(text: 'Fix', style: TextStyle(color: c.brand)),
+              TextSpan(text: 'Handy', style: TextStyle(color: ink)),
+              TextSpan(text: 'man', style: TextStyle(color: c.brand)),
             ]),
             style: TextStyle(fontFamily: kDisplayFont, fontWeight: FontWeight.w800, fontSize: size * 0.7, letterSpacing: -0.8, height: 1),
           ),

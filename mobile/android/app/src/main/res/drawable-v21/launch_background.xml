@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash shown while Flutter starts: the SureFix mark on the page colour. -->
+<!-- Splash shown while Flutter starts: the Handyman mark on the page colour. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_background" />
     <item>

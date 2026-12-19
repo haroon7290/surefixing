@@ -132,7 +132,7 @@ class _SureFixAppState extends State<SureFixApp> with WidgetsBindingObserver {
       case 'notification':
         final data = asJson(e.data['data']);
         _alert(
-          title: str(e.data['title'], 'SureFix'),
+          title: str(e.data['title'], 'Handyman'),
           body: str(e.data['body']),
           payload: {'k': 'target', 'type': str(e.data['type']), 'data': data},
           actionLabel: data.isEmpty ? null : 'View',
@@ -217,7 +217,7 @@ class _SureFixAppState extends State<SureFixApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: Settings.instance,
         builder: (_, __) => MaterialApp(
-          title: 'SureFix',
+          title: 'Handyman',
           debugShowCheckedModeBanner: false,
           navigatorKey: navigatorKey,
           scaffoldMessengerKey: messengerKey,

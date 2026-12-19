@@ -46,7 +46,7 @@ class _InboxScreenState extends State<InboxScreen> {
     final admin = Session.instance.user?.isAdmin ?? false;
     return AppPage(
       title: 'Messages',
-      subtitle: admin ? 'Support: users see you as SureFix Support. All chats: every conversation between users, read-only.' : 'Conversations about your jobs and rentals, and with SureFix Support.',
+      subtitle: admin ? 'Support: users see you as Handyman Support. All chats: every conversation between users, read-only.' : 'Conversations about your jobs and rentals, and with Handyman Support.',
       actions: [
         if (!admin)
           Btn('Contact support', icon: AppIcons.help, kind: BtnKind.soft, size: BtnSize.sm, onPressed: () async {
@@ -66,7 +66,7 @@ class _InboxScreenState extends State<InboxScreen> {
               message: switch (Session.instance.role) {
                 'client' => 'Message a technician from one of their quotes, or a supplier from a tool page.',
                 'technician' => 'Chats with clients start from a job you quoted on or were hired for.',
-                'admin' => 'Message any user from Users, Reports, Verify, Payments or a job: they see it from SureFix Support.',
+                'admin' => 'Message any user from Users, Reports, Verify, Payments or a job: they see it from Handyman Support.',
                 _ => 'Customers can message you from your tool pages.',
               },
             );
@@ -107,7 +107,7 @@ class _InboxScreenState extends State<InboxScreen> {
                           Gap.w4,
                           Expanded(
                             child: Text(
-                              conv.isSupport ? (admin ? 'Support conversation' : 'Official SureFix team') : conv.title,
+                              conv.isSupport ? (admin ? 'Support conversation' : 'Official Handyman team') : conv.title,
                               style: context.text.bodySmall!.copyWith(fontSize: 11.5),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

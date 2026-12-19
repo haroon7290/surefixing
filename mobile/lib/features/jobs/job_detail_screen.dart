@@ -115,7 +115,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
       confirmLabel: wallet ? 'Release payment' : 'Confirm',
       icon: AppIcons.shield,
     );
-    if (ok) await _act(() => Api.post('$_path/complete'), done: 'Job completed. Thanks for using SureFix!');
+    if (ok) await _act(() => Api.post('$_path/complete'), done: 'Job completed. Thanks for using Handyman!');
   }
 
   Future<void> _cancel(Job job) async {
@@ -477,9 +477,9 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
               onPressed: () => openSupportChat(context, userId: tech.id, name: tech.name, avatar: tech.avatar, about: about)),
       ];
       if (!job.inProgress) {
-        return card(Tone.neutral, AppIcons.chat, 'Contact the people on this job', 'They see your messages from SureFix Support.', message);
+        return card(Tone.neutral, AppIcons.chat, 'Contact the people on this job', 'They see your messages from Handyman Support.', message);
       }
-      return card(Tone.neutral, AppIcons.scales, 'Dispute tools', 'Talk to both sides as SureFix Support, then settle the job if they cannot agree. Both are notified.', [
+      return card(Tone.neutral, AppIcons.scales, 'Dispute tools', 'Talk to both sides as Handyman Support, then settle the job if they cannot agree. Both are notified.', [
         ...message,
         Btn('Refund client', kind: BtnKind.danger, size: BtnSize.sm, onPressed: _busy ? null : () => _resolve('refund')),
         Btn('Release to technician', kind: BtnKind.dark, size: BtnSize.sm, onPressed: _busy ? null : () => _resolve('release')),
@@ -528,7 +528,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
         return card(Tone.success, AppIcons.success, 'Job completed', 'How did $tech do? Your review helps other customers.',
             [Btn('Rate $tech', icon: AppIcons.star, onPressed: _busy ? null : () => _rate(job))]);
       }
-      return card(Tone.success, AppIcons.success, 'Job completed', 'Thanks for using SureFix.');
+      return card(Tone.success, AppIcons.success, 'Job completed', 'Thanks for using Handyman.');
     }
 
     // Technician.

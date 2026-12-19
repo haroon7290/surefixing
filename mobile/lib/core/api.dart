@@ -93,7 +93,7 @@ abstract final class Api {
     } on ApiError {
       rethrow;
     } catch (_) {
-      throw ApiError(0, "Can't reach SureFix. Check your connection and that the backend is running.");
+      throw ApiError(0, "Can't reach Handyman. Check your connection and that the backend is running.");
     }
   }
 

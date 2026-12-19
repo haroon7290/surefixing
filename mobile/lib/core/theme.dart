@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// SureFix design tokens and Material theme.
+/// Handyman design tokens and Material theme.
 ///
 /// Identity: ink + safety orange on warm paper. Headings and numbers use
 /// Bricolage Grotesque; everything else Plus Jakarta Sans.

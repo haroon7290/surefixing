@@ -35,7 +35,7 @@ class Alerts {
 
   static const _channel = AndroidNotificationChannel(
     'surefix_alerts',
-    'SureFix alerts',
+    'Handyman alerts',
     description: 'New jobs, quotes, messages, payments and rentals',
     importance: Importance.high,
   );

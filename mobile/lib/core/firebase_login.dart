@@ -11,7 +11,7 @@ import 'api.dart';
 /// `--dart-define=FIREBASE_API_KEY=…` and so on.
 ///
 /// Project: surefix-app. Where an app id is empty (e.g. a platform not yet
-/// registered in Firebase), that build uses SureFix's own email + password
+/// registered in Firebase), that build uses Handyman's own email + password
 /// login instead.
 abstract final class FirebaseConfig {
   static const apiKey = String.fromEnvironment('FIREBASE_API_KEY', defaultValue: 'AIzaSyAVTI0rMXIIs7PsIOZKAkJ4SHgQIKwOyys');
@@ -46,7 +46,7 @@ abstract final class FirebaseConfig {
 
 /// Sign-in with Firebase Authentication: Firebase checks passwords and sends
 /// password-reset emails; the backend turns each Firebase sign-in into a
-/// SureFix session (POST /api/auth/firebase).
+/// Handyman session (POST /api/auth/firebase).
 abstract final class FirebaseLogin {
   static bool _ready = false;
 
@@ -161,7 +161,7 @@ abstract final class FirebaseLogin {
         'user-disabled' => ApiError(403, 'Your account has been suspended. Contact support.', code: 'suspended'),
         'too-many-requests' => ApiError(429, 'Too many attempts. Please wait a few minutes and try again.'),
         'weak-password' => ApiError(400, 'Choose a stronger password (at least 6 characters).'),
-        'network-request-failed' => ApiError(0, "Can't reach SureFix. Check your connection."),
+        'network-request-failed' => ApiError(0, "Can't reach Handyman. Check your connection."),
         'operation-not-allowed' => ApiError(400, 'Email sign-in is not enabled for this Firebase project.'),
         _ => ApiError(400, e.message ?? 'Sign-in failed. Please try again.'),
       };

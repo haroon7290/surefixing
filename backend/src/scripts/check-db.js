@@ -1,6 +1,6 @@
 // Tells the start scripts what state the database is in, through the exit
 // code:  0 = empty · 1 = has data · 2 = cannot connect · 3 = data from an
-// older SureFix version (it will not work with this one until reset).
+// older Handyman version (it will not work with this one until reset).
 const mongoose = require('mongoose');
 const config = require('../config');
 

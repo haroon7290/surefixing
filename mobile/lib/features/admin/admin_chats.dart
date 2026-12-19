@@ -163,7 +163,7 @@ class _AdminChatsViewState extends State<AdminChatsView> {
 }
 
 /// One conversation between two users, read-only, with shortcuts to step in
-/// as SureFix Support.
+/// as Handyman Support.
 class AdminThreadScreen extends StatelessWidget {
   final AdminConversation conversation;
   const AdminThreadScreen({super.key, required this.conversation});
@@ -181,12 +181,12 @@ class AdminThreadScreen extends StatelessWidget {
         load: () async => (await Api.list('/api/admin/conversations/thread', query: conv.query)).map(Message.fromJson).toList(),
         builder: (context, msgs) => PageList(children: [
           Wrap(spacing: 8, runSpacing: 8, children: [
-            Btn('Message ${conv.a.firstName} as SureFix',
+            Btn('Message ${conv.a.firstName} as Handyman',
                 icon: AppIcons.chat,
                 kind: BtnKind.outline,
                 size: BtnSize.sm,
                 onPressed: () => openSupportChat(context, userId: conv.a.id, name: conv.a.name, avatar: conv.a.avatar, about: about)),
-            Btn('Message ${conv.b.firstName} as SureFix',
+            Btn('Message ${conv.b.firstName} as Handyman',
                 icon: AppIcons.chat,
                 kind: BtnKind.outline,
                 size: BtnSize.sm,

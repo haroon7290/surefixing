@@ -58,7 +58,7 @@ const config = {
   // Optional SMTP (e.g. smtps://user:pass@smtp.example.com). Without it,
   // password-reset codes are printed in this console instead of emailed.
   smtpUrl: process.env.SMTP_URL || '',
-  mailFrom: process.env.MAIL_FROM || 'SureFix <no-reply@surefix.local>',
+  mailFrom: process.env.MAIL_FROM || 'Handyman <no-reply@surefix.local>',
   resetCodeMinutes: num(process.env.RESET_CODE_MINUTES, 15),
 
   // Firebase Authentication (see utils/firebase.js). Without a project id

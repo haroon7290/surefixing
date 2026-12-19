@@ -2,7 +2,7 @@ import 'json.dart';
 import 'user.dart';
 
 /// Identifies a chat thread: a job (client ↔ technician), a tool
-/// (customer ↔ supplier) or a support conversation (a user ↔ the SureFix
+/// (customer ↔ supplier) or a support conversation (a user ↔ the Handyman
 /// team), plus the other side.
 class ChatTarget {
   final String jobId;
@@ -15,7 +15,7 @@ class ChatTarget {
   /// Support conversations: whose conversation it is.
   final String supportUser;
 
-  /// Support conversations: the viewer is on the SureFix team (an admin).
+  /// Support conversations: the viewer is on the Handyman team (an admin).
   final bool asTeam;
 
   /// Support conversations: what the team is writing about ("Job: …").
@@ -33,8 +33,8 @@ class ChatTarget {
     this.about = '',
   });
 
-  /// A user's conversation with SureFix Support. [asTeam]: opened by an
-  /// admin, who sees the user; otherwise the user sees "SureFix Support".
+  /// A user's conversation with Handyman Support. [asTeam]: opened by an
+  /// admin, who sees the user; otherwise the user sees "Handyman Support".
   factory ChatTarget.support({required String userId, String name = '', String avatar = '', bool asTeam = false, String about = ''}) => ChatTarget(
         supportUser: userId,
         asTeam: asTeam,
@@ -45,7 +45,7 @@ class ChatTarget {
       );
 
   static const supportId = 'support';
-  static const supportName = 'SureFix Support';
+  static const supportName = 'Handyman Support';
 
   bool get isSupport => supportUser.isNotEmpty;
   bool get isTool => toolId.isNotEmpty;
@@ -69,7 +69,7 @@ class Message {
   final bool read;
   final DateTime? createdAt;
 
-  /// Support conversations: written by the SureFix team.
+  /// Support conversations: written by the Handyman team.
   final bool fromSupport;
 
   /// Support conversations: what the team's message is about.
@@ -165,7 +165,7 @@ class Conversation {
         isSupport: true,
         supportUser: idOf(j['supportUser'] ?? last['support']),
         isTool: false,
-        title: 'SureFix Support',
+        title: 'Handyman Support',
         other: User.fromJson(asJson(j['other'])),
         last: Message.fromJson(last),
         unread: integer(j['unread']),

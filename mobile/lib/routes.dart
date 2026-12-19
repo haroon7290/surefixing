@@ -36,7 +36,7 @@ void openChat(BuildContext context, ChatTarget target) => push(context, ChatScre
 
 /// The support conversation. Admins pass the user they are writing to (and,
 /// optionally, what about); everyone else opens their own chat with
-/// SureFix Support.
+/// Handyman Support.
 void openSupportChat(BuildContext context, {String userId = '', String name = '', String avatar = '', String about = ''}) {
   final me = Session.instance.user;
   if (me == null) return;

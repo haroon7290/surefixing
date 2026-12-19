@@ -12,7 +12,7 @@
          (localhost via adb reverse, or a LAN IP). Remove it once the API
          is served over HTTPS. -->
     <application
-        android:label="SureFix"
+        android:label="Handyman"
         android:usesCleartextTraffic="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

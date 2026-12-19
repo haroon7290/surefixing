@@ -1,12 +1,12 @@
 // Firebase Authentication: Google handles passwords, sign-in and reset
-// emails; SureFix keeps its own users and JWT sessions.
+// emails; Handyman keeps its own users and JWT sessions.
 //
 //   FIREBASE_PROJECT_ID        enough to verify sign-ins (public keys)
 //   FIREBASE_SERVICE_ACCOUNT   service-account JSON (raw or base64): also
 //                              lets the server copy existing accounts into
 //                              Firebase and delete them there
 //
-// The app signs in with Firebase and exchanges the ID token for a SureFix
+// The app signs in with Firebase and exchanges the ID token for a Handyman
 // session at POST /api/auth/firebase.
 const config = require('../config');
 

@@ -203,10 +203,10 @@ class Locations extends ChangeNotifier {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        throw const LocationError('SureFix was not allowed to use your location. Choose your area from the list instead.');
+        throw const LocationError('Handyman was not allowed to use your location. Choose your area from the list instead.');
       }
       if (permission == LocationPermission.deniedForever) {
-        throw const LocationError('Location access is blocked for SureFix. Allow it in your settings, or choose your area from the list.', needsSettings: true);
+        throw const LocationError('Location access is blocked for Handyman. Allow it in your settings, or choose your area from the list.', needsSettings: true);
       }
       final pos = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 20)));
       return GeoPoint(pos.latitude, pos.longitude);
@@ -215,14 +215,14 @@ class Locations extends ChangeNotifier {
     } on TimeoutException {
       throw const LocationError("Couldn't get a fix on your position. Try again outdoors, or choose your area from the list.");
     } on PermissionDeniedException {
-      throw const LocationError('SureFix was not allowed to use your location. Choose your area from the list instead.');
+      throw const LocationError('Handyman was not allowed to use your location. Choose your area from the list instead.');
     } catch (e) {
       debugPrint('Location unavailable: $e');
       throw const LocationError("Couldn't read your location on this device. Choose your area from the list instead.");
     }
   }
 
-  /// Opens the system settings page for SureFix (after a blocked permission).
+  /// Opens the system settings page for Handyman (after a blocked permission).
   Future<void> openSettings() async {
     try {
       await Geolocator.openAppSettings();

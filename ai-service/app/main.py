@@ -1,4 +1,4 @@
-"""SureFix AI service.
+"""Handyman AI service.
 
 Endpoints
 ---------
@@ -26,9 +26,9 @@ from .urgency import detect_urgency
 VERSION = "3.0.0"
 
 app = FastAPI(
-    title="SureFix AI Service",
+    title="Handyman AI Service",
     version=VERSION,
-    description="Problem understanding and explainable technician recommendations for SureFix.",
+    description="Problem understanding and explainable technician recommendations for Handyman.",
 )
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 

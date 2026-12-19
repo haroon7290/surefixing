@@ -126,7 +126,7 @@ class AccountScreen extends StatelessWidget {
 
           final groups = <Widget>[
             if (!wide && shortcuts.isNotEmpty) ...[
-              const SectionTitle('Your SureFix', top: 20),
+              const SectionTitle('Your Handyman', top: 20),
               MenuGroup(children: [
                 for (final d in shortcuts)
                   d.badge == null
@@ -174,7 +174,7 @@ class AccountScreen extends StatelessWidget {
                 MenuRow(
                   icon: AppIcons.chat,
                   tone: Tone.brand,
-                  title: 'Message SureFix Support',
+                  title: 'Message Handyman Support',
                   subtitle: 'A question, a problem with a job or a payment',
                   onTap: () => openSupportChat(context),
                 ),
@@ -187,7 +187,7 @@ class AccountScreen extends StatelessWidget {
               if (await confirm(context, title: 'Sign out?', message: 'You can sign back in any time.', confirmLabel: 'Sign out', icon: AppIcons.logout)) Session.instance.logout();
             }),
             Gap.h16,
-            Center(child: Text('SureFix 3.0  ·  Member since ${shortDate(user.createdAt)}', style: context.text.bodySmall)),
+            Center(child: Text('Handyman 3.0  ·  Member since ${shortDate(user.createdAt)}', style: context.text.bodySmall)),
           ];
 
           return AppPage(

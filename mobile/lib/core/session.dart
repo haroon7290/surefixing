@@ -101,7 +101,7 @@ class Session extends ChangeNotifier {
     }
   }
 
-  /// Firebase sign-in → SureFix session, unless the email isn't confirmed.
+  /// Firebase sign-in → Handyman session, unless the email isn't confirmed.
   Future<void> _exchange(String idToken, {required String email, required String password, Json? profile}) async {
     try {
       await _start(await Api.post('/api/auth/firebase', {'idToken': idToken, if (profile != null) 'profile': profile}));

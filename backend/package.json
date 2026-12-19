@@ -1,7 +1,7 @@
 {
   "name": "surefix-backend",
   "version": "3.0.0",
-  "description": "SureFix marketplace REST API + Socket.IO realtime server",
+  "description": "Handyman marketplace REST API + Socket.IO realtime server",
   "main": "src/server.js",
   "engines": {
     "node": ">=18"

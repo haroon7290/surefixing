@@ -4,7 +4,7 @@ import '../../kit.dart';
 import 'content.dart';
 import 'landing_page.dart';
 
-/// "How it works": what each kind of member does on SureFix.
+/// "How it works": what each kind of member does on Handyman.
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
 
@@ -48,7 +48,7 @@ class AboutPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return AppPage(
-      title: 'How SureFix works',
+      title: 'How Handyman works',
       subtitle: 'One marketplace for getting things fixed and renting the tools to do it yourself.',
       body: PageList(children: [
         for (final (title, icon, role, cta, points) in _roles) ...[
@@ -131,7 +131,7 @@ class LegalPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppPage(
         title: privacy ? 'Privacy' : 'Terms of use',
-        subtitle: privacy ? 'What SureFix stores about you and who can see it.' : 'The rules everyone on SureFix agrees to.',
+        subtitle: privacy ? 'What Handyman stores about you and who can see it.' : 'The rules everyone on Handyman agrees to.',
         maxWidth: 820,
         body: PageList(children: [
           Panel(

@@ -3,7 +3,7 @@ const { connect, disconnect, makeUser } = require('./helpers');
 beforeAll(connect);
 afterAll(disconnect);
 
-describe('SureFix Support conversations', () => {
+describe('Handyman Support conversations', () => {
   let client;
   let tech;
   let admin;
@@ -16,7 +16,7 @@ describe('SureFix Support conversations', () => {
     admin2 = await makeUser('admin');
   });
 
-  test('an admin can message any user; the user sees SureFix Support, never the admin', async () => {
+  test('an admin can message any user; the user sees Handyman Support, never the admin', async () => {
     const sent = await admin
       .api('post', `/api/messages/support/${client.id}`)
       .send({ text: 'Hi, we are looking into your dispute.', about: 'Job: Fix leaking sink' })
@@ -31,7 +31,7 @@ describe('SureFix Support conversations', () => {
 
     const inbox = await client.api('get', '/api/messages').expect(200);
     const row = inbox.body.find((r) => r.kind === 'support');
-    expect(row.other).toMatchObject({ id: 'support', name: 'SureFix Support', role: 'support' });
+    expect(row.other).toMatchObject({ id: 'support', name: 'Handyman Support', role: 'support' });
     expect(row.lastMessage.sender).toBe('support');
   });
 
@@ -68,7 +68,7 @@ describe('SureFix Support conversations', () => {
     expect(clientThread.body.map((m) => m.text)).not.toContain('My verification is stuck.');
   });
 
-  test('only admins speak as SureFix Support', async () => {
+  test('only admins speak as Handyman Support', async () => {
     await client.api('post', `/api/messages/support/${tech.id}`).send({ text: 'Pretending' }).expect(403);
     await client.api('get', `/api/messages/support/${tech.id}`).expect(403);
     await admin.api('post', '/api/messages/support').send({ text: 'x' }).expect(400);

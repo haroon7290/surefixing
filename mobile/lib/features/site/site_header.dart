@@ -193,7 +193,7 @@ class SiteFooter extends StatelessWidget {
         ('Become a technician', () => signup('technician')),
         ('List your tools', () => signup('supplier')),
       ]),
-      column('SureFix', [
+      column('Handyman', [
         ('Help & FAQ', () => SiteNav.go('help')),
         ('Terms of use', () => SiteNav.go('terms')),
         ('Privacy', () => SiteNav.go('privacy')),
@@ -222,7 +222,7 @@ class SiteFooter extends StatelessWidget {
               SizedBox(height: wide ? 48 : 32),
               Divider(color: c.heroLine),
               Gap.h16,
-              Text('© ${DateTime.now().year} SureFix. A final-year project.',
+              Text('© ${DateTime.now().year} Handyman. A final-year project.',
                   style: TextStyle(fontFamily: kBodyFont, fontSize: 12.5, fontWeight: FontWeight.w500, color: muted)),
             ]),
           ),

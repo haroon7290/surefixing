@@ -3,12 +3,12 @@
 Pure Python (no NumPy / scikit-learn) so the service installs anywhere.
 Trained at import time on two sources:
 
-* ``training_data`` — hand-written SureFix descriptions (English and Roman
+* ``training_data`` — hand-written Handyman descriptions (English and Roman
   Urdu) plus keyword lexicons, and
 * ``data/public_train.jsonl`` — tenant repair tickets from a public MIT-licensed
-  dataset, mapped to SureFix categories by ``scripts/prepare_public_data.py``.
+  dataset, mapped to Handyman categories by ``scripts/prepare_public_data.py``.
   They count at ``PUBLIC_WEIGHT`` so the larger public set adds vocabulary
-  without drowning out the SureFix-specific phrasing.
+  without drowning out the Handyman-specific phrasing.
 
 Features are stemmed unigrams + bigrams. Priors are uniform so categories
 with more examples aren't favoured. Posterior probabilities are tempered

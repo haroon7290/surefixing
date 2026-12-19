@@ -28,7 +28,7 @@ const tok = (uid, email, verified = 'yes') => `test-token|${uid}|${email}|${veri
 const exchange = (body) => request(app).post('/api/auth/firebase').send(body);
 
 describe('Firebase sign-in', () => {
-  test('a new Firebase account becomes a SureFix account, usable once the email is confirmed', async () => {
+  test('a new Firebase account becomes a Handyman account, usable once the email is confirmed', async () => {
     const first = await exchange({ idToken: tok('uid-new-1', 'new1@test.com', 'no') }).expect(404);
     expect(first.body.code).toBe('needs_profile');
 

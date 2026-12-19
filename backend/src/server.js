@@ -34,7 +34,7 @@ mongoose
         .catch((err) => console.error('Firebase sync failed:', err.message));
     }
     httpServer.listen(config.port, () =>
-      console.log(`SureFix backend (HTTP + Socket.IO) running on http://localhost:${config.port}`)
+      console.log(`Handyman backend (HTTP + Socket.IO) running on http://localhost:${config.port}`)
     );
   })
   .catch((err) => {

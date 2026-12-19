@@ -28,9 +28,9 @@ BASE_URL = ("https://huggingface.co/datasets/svr99991/"
 sys.path.insert(0, str(ROOT / "tests"))
 from heldout import HELDOUT  # noqa: E402
 
-# Dataset category -> SureFix category. Two dataset categories need the
+# Dataset category -> Handyman category. Two dataset categories need the
 # sub-category to decide (see map_issue). "common_area" (lifts, generators,
-# society water pumps) has no SureFix equivalent and is dropped.
+# society water pumps) has no Handyman equivalent and is dropped.
 DIRECT = {
     "plumbing": "plumbing",
     "electrical": "electrical",
@@ -43,11 +43,11 @@ DIRECT = {
 }
 
 # Leaks, damp and stains are labelled "structural" in the dataset but are
-# plumbing, roofing or painting jobs in SureFix, so they are too ambiguous
+# plumbing, roofing or painting jobs in Handyman, so they are too ambiguous
 # to use as masonry examples.
 AMBIGUOUS_STRUCTURAL = re.compile(r"leak|seep|damp|mold|mould|waterproof|drip|moist|wet|stain|paint|peel")
 # Ceiling and roof leaks are split between "plumbing" and "structural" in the
-# dataset; SureFix treats rain leaks as roofing. Drop those tickets entirely.
+# dataset; Handyman treats rain leaks as roofing. Drop those tickets entirely.
 CEILING_OR_ROOF = re.compile(r"ceiling|chhat|roof|terrace|rain|baarish|barish")
 
 URGENCY = {"CRITICAL": "emergency", "HIGH": "high", "MEDIUM": "normal", "LOW": "low"}
@@ -96,7 +96,7 @@ def convert(rows, seen, stats):
         label = map_issue(issue)
         text = clean(r["ticket_text"])
         if label is None:
-            stats["no matching SureFix category"] += 1
+            stats["no matching Handyman category"] += 1
             continue
         if CEILING_OR_ROOF.search(text.lower()):
             stats["ceiling/roof leak (ambiguous)"] += 1

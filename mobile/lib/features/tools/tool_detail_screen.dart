@@ -109,7 +109,7 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
       title: 'Buy ${tool.name}',
       amount: total,
       confirmLabel: 'Send request',
-      walletNote: 'Paid once. SureFix holds the money until you have the tool; if the supplier declines you are refunded in full.',
+      walletNote: 'Paid once. Handyman holds the money until you have the tool; if the supplier declines you are refunded in full.',
       cashNote: 'You pay the supplier ${money(total)} in person when you get the tool.',
     );
     if (method == null) return;
@@ -197,7 +197,7 @@ class _ToolDetailScreenState extends State<ToolDetailScreen> {
           name: tool.supplier.name,
           image: tool.supplier.avatar,
           verified: tool.supplier.verified,
-          subtitle: [if (tool.supplier.city.isNotEmpty) tool.supplier.city, 'On SureFix since ${shortDate(tool.supplier.createdAt)}'].join('  ·  '),
+          subtitle: [if (tool.supplier.city.isNotEmpty) tool.supplier.city, 'On Handyman since ${shortDate(tool.supplier.createdAt)}'].join('  ·  '),
           size: 48,
           onTap: () => openTechnician(context, tool.supplier.id),
         ),
