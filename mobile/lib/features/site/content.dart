@@ -31,7 +31,7 @@ const faqs = [
   (
     'How are technicians verified?',
     'Technicians and suppliers submit a government ID and a selfie. An admin reviews them, and approved accounts show a blue verified seal. '
-        'Ratings and reviews come only from customers whose job was completed through Handyman.'
+        'Ratings and reviews come only from people whose job was completed through Handyman: customers review the technician, and technicians review the customer.'
   ),
   (
     'How do I add money or withdraw it?',

@@ -2,6 +2,7 @@
 // the button at the same moment (or one person presses it twice).
 const { connect, disconnect, makeUser, fund } = require('./helpers');
 const Job = require('../src/models/Job');
+const Notification = require('../src/models/Notification');
 const Rental = require('../src/models/Rental');
 const Tool = require('../src/models/Tool');
 const Transaction = require('../src/models/Transaction');
@@ -94,6 +95,42 @@ describe('settling at the same moment', () => {
     expectOneWinner(await repeat(() => accept(job)));
     expect(await balance(client)).toBe(19000);
     expect((await User.findById(technician.id)).jobsAssigned).toBe(1);
+  });
+
+  test('after completion both sides review each other, once each', async () => {
+    const other = await makeUser('technician');
+    const job = await quotedJob();
+    await other.api('post', `/api/jobs/${job.id}/bids`).send({ amount: 1500 }).expect(201);
+    await accept(job).expect(200);
+    const review = (user, rating, text) => user.api('post', `/api/jobs/${job.id}/rate`).send({ rating, review: text });
+
+    await review(technician, 5).expect(400); // not finished yet
+    await client.api('post', `/api/jobs/${job.id}/complete`).expect(200);
+    await review(other, 1).expect(403); // quoted, but wasn't hired
+    await review(technician, 6).expect(400);
+
+    // Pressed several times: counted once.
+    expectOneWinner(await repeat(() => review(technician, 4, ' Clear directions, paid on time. ')));
+    const rated = await User.findById(client.id);
+    expect([rated.rating, rated.ratingCount]).toEqual([4, 1]);
+    expect(await Notification.countDocuments({ user: client.id, type: 'review' })).toBe(1);
+
+    // The client's own review is separate, and still possible afterwards.
+    const seen = (await review(client, 5, 'Great work').expect(200)).body;
+    expect(seen).toMatchObject({ rating: 5, review: 'Great work', clientRating: 4, clientReview: 'Clear directions, paid on time.' });
+    const tech = await User.findById(technician.id);
+    expect([tech.rating, tech.ratingCount]).toEqual([5, 1]);
+
+    // What the technician wrote is between the two of them (and admins).
+    const outside = (await other.api('get', `/api/jobs/${job.id}`).expect(200)).body;
+    expect(outside).not.toHaveProperty('clientRating');
+    expect(outside).not.toHaveProperty('clientReview');
+    expect(outside.history.map((h) => h.event)).not.toContain('client_rated');
+
+    // The next technician sees the client's average on a new job.
+    const next = (await client.api('post', '/api/jobs').send({ title: 'Paint a wall', description: 'One bedroom wall needs painting.' })).body;
+    const card = (await other.api('get', `/api/jobs/${next._id}`).expect(200)).body.client;
+    expect(card).toMatchObject({ rating: 4, ratingCount: 1 });
   });
 
   test('a rental returned several times is settled once and restocked once', async () => {

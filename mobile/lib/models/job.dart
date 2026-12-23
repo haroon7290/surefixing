@@ -113,8 +113,10 @@ class Job {
   final DateTime? autoCompleteAt;
   final DateTime? completedAt;
   final String cancelReason;
-  final int? rating;
+  final int? rating; // the client about the technician
   final String review;
+  final int? clientRating; // the technician about the client
+  final String clientReview;
   final DateTime? createdAt;
 
   const Job({
@@ -151,6 +153,8 @@ class Job {
     this.cancelReason = '',
     this.rating,
     this.review = '',
+    this.clientRating,
+    this.clientReview = '',
     this.createdAt,
   });
 
@@ -225,6 +229,8 @@ class Job {
       cancelReason: str(j['cancelReason']),
       rating: j['rating'] == null ? null : integer(j['rating']),
       review: str(j['review']),
+      clientRating: j['clientRating'] == null ? null : integer(j['clientRating']),
+      clientReview: str(j['clientReview']),
       createdAt: date(j['createdAt']),
     );
   }

@@ -417,6 +417,37 @@ void main() {
       expect(sent, contains('POST /api/jobs/j2/done'));
     });
 
+    testWidgets('technician reviews the client after the job is completed', (tester) async {
+      final j4 = fakeJobs.firstWhere((j) => j['_id'] == 'j4');
+      addTearDown(() => j4
+        ..remove('clientRating')
+        ..remove('clientReview'));
+      await pumpApp(tester, role: 'technician');
+      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
+      await settle(tester);
+      expect(find.text('Client review'), findsOneWidget); // what the client said about them
+      await tapOn(tester, find.text('Rate Sara').first);
+      await tester.tap(find.bySemanticsLabel('4 stars'));
+      await settle(tester);
+      await tester.enterText(find.byType(TextFormField).last, 'Clear about the problem and paid on time.');
+      await tapOn(tester, find.text('Submit review'));
+      expect(sent, contains('POST /api/jobs/j4/rate'));
+      expect(sentBodies['POST /api/jobs/j4/rate'], {'rating': 4, 'review': 'Clear about the problem and paid on time.'});
+
+      // Reviewed: the button is gone and the review shows, for the client too.
+      j4.addAll({'clientRating': 4, 'clientReview': 'Clear about the problem and paid on time.'});
+      await pumpApp(tester, role: 'technician');
+      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
+      await settle(tester);
+      expect(find.text('Rate Sara'), findsNothing);
+      expect(find.text('Your review of Sara'), findsOneWidget);
+      await pumpApp(tester, role: 'client');
+      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
+      await settle(tester);
+      expect(find.text('Technician review'), findsOneWidget);
+      expect(find.text('"Clear about the problem and paid on time."'), findsOneWidget);
+    });
+
     testWidgets('technician sends a quote', (tester) async {
       signIn('technician');
       useSize(tester, phone);

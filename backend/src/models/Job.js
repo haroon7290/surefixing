@@ -75,8 +75,11 @@ const jobSchema = new mongoose.Schema(
     completedAt: { type: Date, default: null },
     cancelledAt: { type: Date, default: null },
     cancelReason: { type: String, default: '' },
-    rating: { type: Number, default: null },
-    review: { type: String, default: '' }
+    // After completion each side may review the other, once.
+    rating: { type: Number, default: null }, // the client about the technician
+    review: { type: String, default: '' },
+    clientRating: { type: Number, default: null }, // the technician about the client
+    clientReview: { type: String, default: '' }
   },
   {
     timestamps: true,

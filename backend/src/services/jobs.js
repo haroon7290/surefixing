@@ -7,7 +7,7 @@ const config = require('../config');
 const { notify } = require('../utils/notify');
 const realtime = require('../utils/realtime');
 const { JOB_STAGES } = require('../config/catalog');
-const { badRequest, sameId, HttpError } = require('../utils/http');
+const { badRequest, forbidden, conflict, sameId, HttpError } = require('../utils/http');
 const Job = require('../models/Job');
 const { tokenize } = require('./scoring');
 
@@ -118,7 +118,7 @@ async function complete(job, actor, note = '') {
 
   const paid = job.payment.status === 'released' ? ` ${job.payment.net} was added to your wallet.` : '';
   if (!sameId(actor._id, job.assignedTechnician)) {
-    await tell(job, [job.assignedTechnician], 'Job completed', `"${job.title}" was confirmed as complete.${paid}`);
+    await tell(job, [job.assignedTechnician], 'Job completed', `"${job.title}" was confirmed as complete.${paid} How was the client? Leave a review.`);
   }
   if (!sameId(actor._id, job.client)) {
     await tell(job, [job.client], 'Job completed', `"${job.title}" is complete. How did it go? Leave a review.`);
@@ -179,6 +179,37 @@ async function withdraw(job, technician, reason = '') {
     { jobId: job._id }
   );
   realtime.emit(job.client, 'job:status', { jobId: job._id, title: job.title, status: 'pending', stage: 'reopened' });
+  return job;
+}
+
+// Adds one rating to someone's average, as one database operation so that
+// two reviews arriving together both count.
+function addRating(userId, stars) {
+  const count = { $ifNull: ['$ratingCount', 0] };
+  const total = { $add: [{ $multiply: [{ $ifNull: ['$rating', 0] }, count] }, stars] };
+  return User.updateOne({ _id: userId }, [
+    { $set: { rating: { $round: [{ $divide: [total, { $add: [count, 1] }] }, 2] }, ratingCount: { $add: [count, 1] } } }
+  ]);
+}
+
+// Once a job is completed the client reviews the technician and the
+// technician reviews the client: once each, in either order.
+async function review(job, author, stars, text = '') {
+  const byClient = sameId(job.client, author._id);
+  if (!byClient && !sameId(job.assignedTechnician, author._id)) throw forbidden('Not your job');
+  if (job.status !== 'completed') throw badRequest('You can leave a review once the job is completed');
+  const [ratingField, reviewField, event] = byClient ? ['rating', 'review', 'rated'] : ['clientRating', 'clientReview', 'client_rated'];
+  if (job[ratingField]) throw conflict('You already reviewed this job');
+
+  job[ratingField] = stars;
+  job[reviewField] = text;
+  job.log(event, author._id, `${stars}★`);
+  await wallet.saveIf(job, { status: 'completed', [ratingField]: null });
+
+  const about = byClient ? job.assignedTechnician : job.client;
+  await addRating(about, stars);
+  await notify(about, 'review', `New ${stars}★ review`, text || job.title, { jobId: job._id });
+  realtime.emit(about, 'job:rated', { jobId: job._id, title: job.title, rating: stars, review: text });
   return job;
 }
 
@@ -256,6 +287,7 @@ module.exports = {
   complete,
   cancel,
   withdraw,
+  review,
   isOpenMarketJob,
   announce,
   similarity,

@@ -138,6 +138,16 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
 
   // --------------------------------------------------- technician actions
 
+  Future<void> _rateClient(Job job) async {
+    final res = await showRateSheet(
+      context,
+      name: job.client.firstName,
+      subtitle: 'Your review helps other technicians. ${job.client.firstName} can read it.',
+      hint: 'Were they clear about the work, easy to reach, and fair with payment?',
+    );
+    if (res != null) await _act(() => Api.post('$_path/rate', res), done: 'Thanks for your review');
+  }
+
   Future<void> _finish() async {
     final report = await showDoneSheet(context);
     if (report == null) return;
@@ -310,17 +320,19 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
             ]),
           );
 
-    final review = job.rating == null
+    Widget? reviewPanel(String title, int? stars, String text) => stars == null
         ? null
         : Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
               Row(children: [
-                Expanded(child: Text(isClient ? 'Your review' : 'Client review', style: context.text.titleMedium)),
-                Stars(job.rating!.toDouble(), size: 18),
+                Expanded(child: Text(title, style: context.text.titleMedium)),
+                Stars(stars.toDouble(), size: 18),
               ]),
-              if (job.review.isNotEmpty) ...[Gap.h8, Text('"${job.review}"', style: context.text.bodyLarge!.copyWith(fontSize: 15))],
+              if (text.isNotEmpty) ...[Gap.h8, Text('"$text"', style: context.text.bodyLarge!.copyWith(fontSize: 15))],
             ]),
           );
+    final review = reviewPanel(isClient ? 'Your review' : 'Client review', job.rating, job.review);
+    final clientReview = reviewPanel(isAssigned ? 'Your review of ${job.client.firstName}' : 'Technician review', job.clientRating, job.clientReview);
 
     final person = !showOther
         ? null
@@ -332,7 +344,12 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
                 name: other.name,
                 image: other.avatar,
                 verified: other.verified,
-                below: isClient ? Rating(other.rating, other.ratingCount) : (other.city.isEmpty ? null : Meta(AppIcons.pin, other.city)),
+                below: isClient
+                    ? Rating(other.rating, other.ratingCount)
+                    : Wrap(spacing: 10, runSpacing: 2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        Rating(other.rating, other.ratingCount),
+                        if (other.city.isNotEmpty) Meta(AppIcons.pin, other.city),
+                      ]),
                 size: 48,
                 onTap: isClient ? () => openTechnician(context, other.id) : null,
               ),
@@ -435,6 +452,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
       if (!context.isWide) ...[gap(person), gap(quoting)],
       gap(proof),
       gap(review),
+      gap(clientReview),
       gap(about),
       gap(quotes),
       gap(timeline),
@@ -572,7 +590,9 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
       Tone.success,
       AppIcons.success,
       'Job completed',
-      job.payment.released ? '${money(job.payment.net)} was added to your wallet.' : 'Nice work. The client paid in cash.',
+      '${job.payment.released ? '${money(job.payment.net)} was added to your wallet.' : 'Nice work. The client paid in cash.'}'
+      '${job.clientRating == null ? ' How was ${job.client.firstName} as a client?' : ''}',
+      [if (job.clientRating == null) Btn('Rate ${job.client.firstName}', icon: AppIcons.star, onPressed: _busy ? null : () => _rateClient(job))],
     );
   }
 
