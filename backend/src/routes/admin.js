@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const { body } = require('express-validator');
 const User = require('../models/User');
 const Kyc = require('../models/Kyc');
+const { FIELDS: KYC_IMAGES, serializeKyc, removeKycImage } = require('../services/kycImages');
 const Job = require('../models/Job');
 const Tool = require('../models/Tool');
 const Rental = require('../models/Rental');
@@ -247,17 +248,18 @@ router.delete('/users/:id', async (req, res) => {
   await Job.updateMany({ status: 'pending', 'bids.technician': id }, { $pull: { bids: { technician: id } } });
   await Job.updateMany({ status: 'pending', requestedTechnician: id }, { $set: { requestDeclined: true } });
   for (const rental of await Rental.find({ status: 'requested', $or: [{ renter: id }, { supplier: id }] }).populate('tool', 'name')) {
-    await wallet.refundRental(rental, rental.tool?.name || 'Tool');
+    const credits = wallet.refundRental(rental, rental.tool?.name || 'Tool');
     rental.status = 'cancelled';
     rental.rejectionReason = 'An account involved in this request was removed';
-    await rental.save();
+    await wallet.settle(rental, { status: 'requested' }, credits);
   }
   for (const tool of await Tool.find({ supplier: id })) {
     tool.images.forEach(removeUpload);
     await tool.deleteOne();
   }
   const kyc = await Kyc.findOneAndDelete({ user: id });
-  [user.avatar, ...user.portfolio, kyc?.idFrontImage, kyc?.idBackImage, kyc?.selfieImage].forEach(removeUpload);
+  [user.avatar, ...user.portfolio].forEach(removeUpload);
+  if (kyc) KYC_IMAGES.forEach((field) => removeKycImage(kyc[field]));
   await Promise.all([
     Notification.deleteMany({ user: id }),
     WalletRequest.deleteMany({ user: id }),
@@ -274,7 +276,8 @@ router.delete('/users/:id', async (req, res) => {
 router.get('/kyc', async (req, res) => {
   const q = {};
   if (req.query.status) q.status = req.query.status;
-  res.json(await Kyc.find(q).populate('user', 'name email role avatar city').sort({ status: -1, createdAt: -1 }));
+  const found = await Kyc.find(q).populate('user', 'name email role avatar city').sort({ status: -1, createdAt: -1 });
+  res.json(found.map(serializeKyc));
 });
 
 router.post(
@@ -298,7 +301,7 @@ router.post(
       decision === 'approved' ? 'Your profile now shows the verified badge.' : reason || 'Please resubmit your documents.',
       { kycId: kyc._id }
     );
-    res.json(kyc);
+    res.json(serializeKyc(kyc));
   }
 );
 

@@ -2,11 +2,16 @@
 // but the bookkeeping is real: every change is one atomic balance update plus
 // a Transaction row, and money held for a job or rental is tracked on that
 // document's `payment` until it is released or refunded.
+//
+// Paying out happens in two steps so it can't happen twice. releaseJob,
+// refundJob, refundRental and settleRental only update `payment` and return
+// the wallet credits that are due; settle() then saves the job or rental if
+// nobody else changed it first, and moves the money after that.
 const User = require('../models/User');
 const Transaction = require('../models/Transaction');
 const config = require('../config');
 const realtime = require('../utils/realtime');
-const { HttpError } = require('../utils/http');
+const { HttpError, conflict } = require('../utils/http');
 
 const round = (n) => Math.round(Number(n) || 0);
 
@@ -67,6 +72,46 @@ async function platformFee(amount, ref) {
   return record(null, 'platform_fee', value, 0, ref);
 }
 
+// ------------------------------------------------------------- settlement
+
+// Saves a job or rental only if the database still matches `expected` (its
+// status before this change). The check and the save are one database
+// operation: when two requests race, one saves and the other gets a 409.
+async function saveIf(doc, expected) {
+  doc.$where = expected;
+  try {
+    await doc.save();
+  } catch (err) {
+    if (err.name === 'DocumentNotFoundError' || err.name === 'VersionError') {
+      throw conflict('This was just updated by someone else. Refresh and try again.');
+    }
+    throw err;
+  } finally {
+    doc.$where = undefined;
+  }
+}
+
+// Credits returned by the functions below: { user, amount, type, ref }.
+// A credit without a user is the platform's fee.
+async function pay(credits) {
+  for (const [i, c] of credits.entries()) {
+    try {
+      if (c.user) await credit(c.user, c.amount, c.type, c.ref);
+      else await platformFee(c.amount, c.ref);
+    } catch (err) {
+      // The job or rental is already closed, so nothing will retry this:
+      // leave what is still owed in the log for an admin to put right.
+      console.error('Payout failed, still owed:', JSON.stringify(credits.slice(i)), err.message);
+      throw err;
+    }
+  }
+}
+
+async function settle(doc, expected, credits) {
+  await saveIf(doc, expected);
+  await pay(credits);
+}
+
 // ------------------------------------------------------------------ jobs
 
 // Hiring: wallet jobs move the agreed price into escrow now.
@@ -80,30 +125,32 @@ async function holdForJob(job, method) {
 }
 
 // Completion: escrow goes to the technician minus the platform fee.
-async function releaseJob(job) {
+function releaseJob(job) {
   const p = job.payment;
-  if (!p || p.status === 'released' || p.status === 'cash_paid') return;
+  if (!p || p.status === 'released' || p.status === 'cash_paid') return [];
+  const credits = [];
   if (p.status === 'held') {
-    await credit(job.assignedTechnician, p.net, 'job_earning', { job: job._id, note: job.title });
-    await platformFee(p.fee, { job: job._id, note: job.title });
+    const ref = { job: job._id, note: job.title };
+    credits.push({ user: job.assignedTechnician, amount: p.net, type: 'job_earning', ref });
+    credits.push({ user: null, amount: p.fee, type: 'platform_fee', ref });
     p.status = 'released';
   } else if (p.status === 'cash_due') {
     p.status = 'cash_paid';
   }
   p.settledAt = new Date();
+  return credits;
 }
 
 // Cancellation / technician withdrawal: escrow goes back to the client.
-async function refundJob(job) {
+function refundJob(job) {
   const p = job.payment;
-  if (!p) return;
-  if (p.status === 'held') {
-    await credit(job.client, p.amount, 'job_refund', { job: job._id, note: job.title });
+  if (p?.status === 'held') {
     p.status = 'refunded';
     p.settledAt = new Date();
-  } else if (p.status === 'cash_due') {
-    p.status = 'none';
+    return [{ user: job.client, amount: p.amount, type: 'job_refund', ref: { job: job._id, note: job.title } }];
   }
+  if (p?.status === 'cash_due') p.status = 'none';
+  return [];
 }
 
 // --------------------------------------------------------------- rentals
@@ -121,16 +168,15 @@ async function holdForRental(rental, method, note) {
 }
 
 // Declined / cancelled before it started: everything goes back.
-async function refundRental(rental, note) {
+function refundRental(rental, note) {
   const p = rental.payment;
-  if (!p) return;
-  if (p.status === 'held') {
-    await credit(rental.renter, p.amount + p.deposit, 'rental_refund', { rental: rental._id, note });
+  if (p?.status === 'held') {
     p.status = 'refunded';
     p.settledAt = new Date();
-  } else if (p.status === 'cash_due') {
-    p.status = 'none';
+    return [{ user: rental.renter, amount: p.amount + p.deposit, type: 'rental_refund', ref: { rental: rental._id, note } }];
   }
+  if (p?.status === 'cash_due') p.status = 'none';
+  return [];
 }
 
 // Returned (or a purchase handed over): the supplier is paid (amount minus
@@ -138,9 +184,10 @@ async function refundRental(rental, note) {
 // late fee. Returned early: the rent for the unused days (rental.earlyRefund)
 // is not charged, so the fee and the supplier's share are worked out on what
 // is left and the renter gets that rent back too.
-async function settleRental(rental, note) {
+function settleRental(rental, note) {
   const p = rental.payment;
-  if (!p || p.status === 'released' || p.status === 'cash_paid') return;
+  if (!p || p.status === 'released' || p.status === 'cash_paid') return [];
+  const credits = [];
   const unused = Math.min(round(rental.earlyRefund), round(rental.totalCost));
   if (unused > 0) {
     p.amount = round(p.amount - unused);
@@ -149,24 +196,35 @@ async function settleRental(rental, note) {
   }
   if (p.status === 'held') {
     const late = Math.min(round(rental.lateFee), p.deposit);
-    await credit(rental.supplier, p.net + late, 'rental_earning', { rental: rental._id, note });
-    await platformFee(p.fee, { rental: rental._id, note });
+    credits.push({ user: rental.supplier, amount: p.net + late, type: 'rental_earning', ref: { rental: rental._id, note } });
+    credits.push({ user: null, amount: p.fee, type: 'platform_fee', ref: { rental: rental._id, note } });
     if (unused > 0) {
       const days = rental.days - rental.usedDays;
-      await credit(rental.renter, unused, 'rental_refund', { rental: rental._id, note: `Returned early, ${days} unused day${days === 1 ? '' : 's'} — ${note}` });
+      credits.push({
+        user: rental.renter,
+        amount: unused,
+        type: 'rental_refund',
+        ref: { rental: rental._id, note: `Returned early, ${days} unused day${days === 1 ? '' : 's'} — ${note}` }
+      });
     }
-    if (p.deposit - late > 0) await credit(rental.renter, p.deposit - late, 'rental_refund', { rental: rental._id, note: `Deposit returned — ${note}` });
+    if (p.deposit - late > 0) {
+      credits.push({ user: rental.renter, amount: p.deposit - late, type: 'rental_refund', ref: { rental: rental._id, note: `Deposit returned — ${note}` } });
+    }
     p.status = 'released';
   } else if (p.status === 'cash_due') {
     p.status = 'cash_paid';
   }
   p.settledAt = new Date();
+  return credits;
 }
 
 module.exports = {
   feeFor,
   credit,
   debit,
+  saveIf,
+  pay,
+  settle,
   holdForJob,
   releaseJob,
   refundJob,

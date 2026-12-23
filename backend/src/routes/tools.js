@@ -184,10 +184,10 @@ router.delete('/:id', authRequired, requireRole('supplier', 'admin'), async (req
 
   const pending = await Rental.find({ tool: tool._id, status: 'requested' });
   for (const r of pending) {
-    await wallet.refundRental(r, tool.name);
+    const credits = wallet.refundRental(r, tool.name);
     r.status = 'cancelled';
     r.rejectionReason = 'The supplier removed this tool';
-    await r.save();
+    await wallet.settle(r, { status: 'requested' }, credits);
     await notify(r.renter, 'rental', 'Rental request cancelled', `"${tool.name}" is no longer available.`, { rentalId: r._id });
   }
   tool.images.forEach(removeUpload);

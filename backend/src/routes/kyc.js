@@ -3,7 +3,8 @@ const { body } = require('express-validator');
 const Kyc = require('../models/Kyc');
 const { authRequired } = require('../middleware/auth');
 const { validate, discardUploads } = require('../middleware/validate');
-const upload = require('../middleware/upload');
+const { kycUpload } = require('../middleware/upload');
+const { FIELDS, serializeKyc, removeKycImage } = require('../services/kycImages');
 const realtime = require('../utils/realtime');
 const { badRequest } = require('../utils/http');
 
@@ -11,13 +12,13 @@ const router = express.Router();
 
 router.get('/me', authRequired, async (req, res) => {
   const kyc = await Kyc.findOne({ user: req.user._id });
-  res.json(kyc || null);
+  res.json(kyc ? serializeKyc(kyc) : null);
 });
 
 router.post(
   '/',
   authRequired,
-  upload.fields([
+  kycUpload.fields([
     { name: 'idFront', maxCount: 1 },
     { name: 'idBack', maxCount: 1 },
     { name: 'selfie', maxCount: 1 }
@@ -60,7 +61,9 @@ router.post(
     req.user.kycStatus = 'pending';
     await req.user.save();
     realtime.emitRole('admin', 'kyc:new', { kycId: kyc._id, name: req.user.name, role: req.user.role });
-    res.status(201).json(kyc);
+    // Photos that were replaced aren't kept.
+    if (existing) FIELDS.filter((f) => existing[f] !== kyc[f]).forEach((f) => removeKycImage(existing[f]));
+    res.status(201).json(serializeKyc(kyc));
   }
 );
 

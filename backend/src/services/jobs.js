@@ -13,6 +13,9 @@ const { tokenize } = require('./scoring');
 
 const HOUR_MS = 3600 * 1000;
 
+// What must still be true in the database when a job is settled.
+const asLoaded = (job) => ({ status: job.status, stage: job.stage, assignedTechnician: job.assignedTechnician });
+
 // Stages before any work has been done: the client may still cancel and the
 // technician may still withdraw.
 const BEFORE_WORK = ['hired', 'on_the_way'];
@@ -60,9 +63,9 @@ async function hire(job, bid, client, method) {
   job.hiredAt = new Date();
   job.log('hired', client._id, `Hired ${technician.name} for ${bid.amount} (${method === 'wallet' ? 'paid into escrow' : 'cash on completion'})`);
   try {
-    await job.save();
+    await wallet.saveIf(job, { status: 'pending' });
   } catch (err) {
-    await wallet.refundJob(job); // don't keep the client's money if the hire didn't stick
+    await wallet.pay(wallet.refundJob(job)); // don't keep the client's money if the hire didn't stick
     throw err;
   }
 
@@ -103,13 +106,14 @@ async function advance(job, technician, stage, { note = '', images = [] } = {}) 
 // The job is finished: pay the technician and count it.
 async function complete(job, actor, note = '') {
   if (job.status !== 'in_progress') throw badRequest('Only a job in progress can be completed');
-  await wallet.releaseJob(job);
+  const before = asLoaded(job);
+  const credits = wallet.releaseJob(job);
   job.status = 'completed';
   job.stage = 'done';
   job.completedAt = new Date();
   if (!job.doneAt) job.doneAt = job.completedAt;
   job.log('completed', actor._id, note);
-  await job.save();
+  await wallet.settle(job, before, credits);
   await User.updateOne({ _id: job.assignedTechnician }, { $inc: { jobsCompleted: 1 } });
 
   const paid = job.payment.status === 'released' ? ` ${job.payment.net} was added to your wallet.` : '';
@@ -127,12 +131,13 @@ async function complete(job, actor, note = '') {
 async function cancel(job, actor, reason = '', { technicianAtFault = false } = {}) {
   if (!['pending', 'in_progress'].includes(job.status)) throw badRequest(`This job is already ${job.status}`);
   const wasHired = job.status === 'in_progress';
-  await wallet.refundJob(job);
+  const before = asLoaded(job);
+  const credits = wallet.refundJob(job);
   job.status = 'cancelled';
   job.cancelledAt = new Date();
   job.cancelReason = reason;
   job.log('cancelled', actor._id, reason);
-  await job.save();
+  await wallet.settle(job, before, credits);
   if (wasHired && !technicianAtFault) {
     await User.updateOne({ _id: job.assignedTechnician, jobsAssigned: { $gt: 0 } }, { $inc: { jobsAssigned: -1 } });
   }
@@ -149,7 +154,8 @@ async function cancel(job, actor, reason = '', { technicianAtFault = false } = {
 async function withdraw(job, technician, reason = '') {
   if (job.status !== 'in_progress') throw badRequest('This job is not in progress');
   if (!BEFORE_WORK.includes(job.stage)) throw badRequest('Work has already started — finish the job or contact support');
-  await wallet.refundJob(job);
+  const before = asLoaded(job);
+  const credits = wallet.refundJob(job);
 
   job.bids.forEach((b) => {
     if (sameId(b.technician, technician._id)) b.status = 'withdrawn';
@@ -163,7 +169,7 @@ async function withdraw(job, technician, reason = '') {
   job.agreedPrice = null;
   job.hiredAt = null;
   job.log('technician_withdrew', technician._id, reason);
-  await job.save();
+  await wallet.settle(job, before, credits);
 
   await notify(
     job.client,

@@ -7,6 +7,7 @@ const firebase = require('./utils/firebase');
 const User = require('./models/User');
 const Job = require('./models/Job');
 const Rental = require('./models/Rental');
+const kycImages = require('./services/kycImages');
 
 const app = createApp();
 const httpServer = http.createServer(app);
@@ -14,8 +15,12 @@ realtime.init(httpServer);
 
 mongoose
   .connect(config.mongoUri)
-  .then(() => {
+  .then(async () => {
     console.log('MongoDB connected');
+    await kycImages
+      .moveOldImages()
+      .then((n) => n && console.log(`Moved ${n} identity photos out of the public folder`))
+      .catch((err) => console.error('Identity photos could not be moved out of the public folder:', err.message));
     Job.numberMissing()
       .then((n) => n && console.log(`Gave job numbers to ${n} older jobs`))
       .catch((err) => console.error('Job numbering failed:', err.message));

@@ -109,6 +109,62 @@ describe('admin & trust and safety', () => {
       .expect(400);
   });
 
+  test('identity photos open only with a signed link that expires', async () => {
+    const fs = require('fs');
+    const path = require('path');
+    const { app, request } = require('./helpers');
+    const Kyc = require('../src/models/Kyc');
+    const { uploadDir, kycDir } = require('../src/middleware/upload');
+    const { linkTo, moveOldImages, LINK_MINUTES } = require('../src/services/kycImages');
+    const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');
+    const person = await makeUser('technician');
+    const submit = (front) =>
+      person
+        .api('post', '/api/kyc')
+        .field('fullName', 'Some Person')
+        .field('idType', 'cnic')
+        .field('idNumber', '35202-7654321-1')
+        .attach('idFront', front, 'front.png')
+        .attach('selfie', png, 'selfie.png');
+    const sent = await submit(png).expect(201);
+    const { idFrontImage: name } = await Kyc.findOne({ user: person.id });
+    const open = (link) => request(app).get(`/uploads/${link}`);
+
+    // The owner and admins get links that work.
+    const mine = (await person.api('get', '/api/kyc/me')).body.idFrontImage;
+    const listed = (await admin.api('get', '/api/admin/kyc?status=pending')).body.find((k) => k._id === sent.body._id).idFrontImage;
+    for (const link of [sent.body.idFrontImage, mine, listed]) {
+      const res = await open(link);
+      expect(res.status).toBe(200);
+      expect(res.headers['content-type']).toMatch(/image\/png/);
+      expect(res.headers['cache-control']).toBe('private, no-store');
+    }
+
+    // Nothing else does: the plain name, the folder, no signature, another
+    // file's signature, a changed expiry time, or a link that ran out.
+    const query = mine.split('?')[1];
+    for (const link of [name, `.kyc/${name}`, `%2ekyc/${name}`, `%2Ekyc%2F${name}`, `private/..%2F.kyc%2F${name}`]) {
+      expect([400, 403, 404]).toContain((await open(link)).status);
+    }
+    await open(`private/${name}`).expect(403);
+    await open(`private/other.png?${query}`).expect(403);
+    await open(mine.replace(/expires=\d+/, `expires=${Date.now() + 1e9}`)).expect(403);
+    await open(linkTo(name, Date.now() - (LINK_MINUTES + 1) * 60000)).expect(403);
+
+    // Sending a new photo removes the old one.
+    await submit(Buffer.concat([png, png])).expect(201);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(fs.existsSync(path.join(kycDir, name))).toBe(false);
+
+    // Photos stored by an earlier version are moved out of the public folder.
+    const { selfieImage } = await Kyc.findOne({ user: person.id });
+    fs.renameSync(path.join(kycDir, selfieImage), path.join(uploadDir, selfieImage));
+    await open(selfieImage).expect(200);
+    expect(await moveOldImages()).toBe(1);
+    await open(selfieImage).expect(404);
+    await open(linkTo(selfieImage)).expect(200);
+  });
+
   test('deleting a user cleans up after them, but not while work is in flight', async () => {
     const Job = require('../src/models/Job');
     const Tool = require('../src/models/Tool');

@@ -10,6 +10,7 @@ const mongoose = require('mongoose');
 
 const config = require('./config');
 const { uploadDir } = require('./middleware/upload');
+const kycImages = require('./services/kycImages');
 const { notFoundHandler, errorHandler } = require('./middleware/error');
 
 const authRoutes = require('./routes/auth');
@@ -71,7 +72,10 @@ function createApp() {
     );
   }
 
-  app.use('/uploads', express.static(uploadDir, { maxAge: '7d' }));
+  // Identity documents need a signed link; everything else here is public.
+  // dotfiles: 'ignore' keeps the private .kyc folder out of the public route.
+  app.get('/uploads/private/:name', kycImages.serve);
+  app.use('/uploads', express.static(uploadDir, { maxAge: '7d', dotfiles: 'ignore' }));
 
   app.get('/', (_req, res) => res.json({ ok: true, service: 'surefix-backend', version }));
   app.get('/api/health', (_req, res) =>

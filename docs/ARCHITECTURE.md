@@ -348,6 +348,11 @@ classifier are documented in [ai-service/README.md](../ai-service/README.md).
 - Validation with `express-validator` on every write; field whitelists on profile and tool
   updates; uploads are images only, 10 MB max, random file names; failed requests delete
   already-uploaded files.
+- Identity photos are kept in a separate private folder (`uploads/.kyc`). Only the owner and
+  admins receive links to them; each link is signed and stops working after 15 minutes.
+- Payouts and refunds happen once: the job or rental is saved in its final state only if nobody
+  else changed it first, and the wallet is credited after that. The slower of two requests gets
+  a 409 and no money moves.
 - Authorisation in every handler: ownership checks for jobs, tools, rentals, wallets and chat
   threads; contact details hidden until hire / approval; suspended accounts locked out everywhere.
 
