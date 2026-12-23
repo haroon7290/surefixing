@@ -85,7 +85,13 @@ router.post('/:id/approve', authRequired, async (req, res) => {
     rental.startDate = new Date();
     rental.endDate = new Date(Date.now() + rental.days * DAY_MS);
   }
-  await rental.save();
+  try {
+    await wallet.saveIf(rental, { status: 'requested' });
+  } catch (err) {
+    // Cancelled or approved a moment ago: put the reserved unit back.
+    await Tool.updateOne({ _id: tool._id }, { $inc: { stock: 1, rentalsCount: -1 } });
+    throw err;
+  }
 
   await notify(
     rental.renter,
@@ -104,10 +110,10 @@ router.post('/:id/reject', authRequired, [body('reason').optional().isString().i
   const rental = await loadRental(req.params.id);
   assertSupplier(rental, req.user);
   if (rental.status !== 'requested') throw badRequest(`This request is already ${rental.status}`);
-  await wallet.refundRental(rental, toolName(rental));
+  const credits = wallet.refundRental(rental, toolName(rental));
   rental.status = 'rejected';
   rental.rejectionReason = req.body.reason || '';
-  await rental.save();
+  await wallet.settle(rental, { status: 'requested' }, credits);
   const refunded = rental.payment.status === 'refunded' ? ' Your payment was refunded.' : '';
   await notify(rental.renter, 'rental', 'Rental request declined', `${rental.rejectionReason || `"${toolName(rental)}" isn't available`}.${refunded}`, {
     rentalId: rental._id
@@ -120,9 +126,9 @@ router.post('/:id/cancel', authRequired, async (req, res) => {
   const rental = await loadRental(req.params.id);
   assertRenter(rental, req.user);
   if (rental.status !== 'requested') throw badRequest('Only pending requests can be cancelled');
-  await wallet.refundRental(rental, toolName(rental));
+  const credits = wallet.refundRental(rental, toolName(rental));
   rental.status = 'cancelled';
-  await rental.save();
+  await wallet.settle(rental, { status: 'requested' }, credits);
   await notify(rental.supplier, 'rental', 'Request cancelled', `${req.user.name} cancelled their request for "${toolName(rental)}"`, {
     rentalId: rental._id
   });
@@ -144,9 +150,9 @@ router.post('/:id/return', authRequired, async (req, res) => {
   rental.usedDays = usedDaysAt(rental, rental.returnedAt);
   const unusedDays = rental.lateDays > 0 ? 0 : rental.days - rental.usedDays;
   rental.earlyRefund = unusedDays > 0 ? Math.min(Math.round(unusedDays * rental.dailyRate), rental.totalCost) : 0;
-  await wallet.settleRental(rental, toolName(rental));
+  const credits = wallet.settleRental(rental, toolName(rental));
   rental.status = 'returned';
-  await rental.save();
+  await wallet.settle(rental, { status: 'active' }, credits);
   await Tool.updateOne({ _id: rental.tool._id }, { $inc: { stock: 1 } });
 
   const late = rental.lateFee > 0 ? ` A late fee of ${rental.lateFee} (${rental.lateDays} day${rental.lateDays === 1 ? '' : 's'}) was taken from your deposit.` : '';
@@ -172,10 +178,10 @@ router.post('/:id/complete', authRequired, async (req, res) => {
   if (!isSupplier && !sameId(rental.renter, req.user._id)) throw forbidden('Not your purchase');
   if (rental.type !== 'purchase' || rental.status !== 'active') throw badRequest('Only an approved purchase can be completed');
 
-  await wallet.settleRental(rental, toolName(rental));
+  const credits = wallet.settleRental(rental, toolName(rental));
   rental.status = 'completed';
   rental.completedAt = new Date();
-  await rental.save();
+  await wallet.settle(rental, { status: 'active' }, credits);
 
   const delivered = rental.fulfillment === 'delivery' ? 'delivered' : 'handed over';
   if (isSupplier) {

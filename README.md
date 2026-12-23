@@ -130,9 +130,9 @@ docker compose exec backend npm run seed -- --force   # optional demo data
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Backend (92) | `cd backend && npm test` | Auth and password reset, the job lifecycle, escrow hold / release / refund, fees, deposits and withdrawals with admin approval (duplicate transaction IDs, double approval, held payouts), **near-me search** (radius, coverage, distances without leaking coordinates), rentals, purchases, delivery prices, invoice numbers, late fees, chat, privacy, admin disputes and cascading delete, uploads, AI fallback — against a real MongoDB |
-| AI service (34) | `cd ai-service && pytest` | Stemming, held-out classifier accuracy, urgency, scoring properties (nearer ranks higher), API contract, **JS ↔ Python parity** |
-| App (43) | `cd mobile && flutter test` | Models and formatting; **every screen rendered at phone and desktop size** against a fake backend to catch layout overflows; hiring, confirming, quoting, approving, deposit, withdrawal and payment-review flows; near-me filters, the area picker and profile location |
+| Backend (129) | `cd backend && npm test` | Auth and password reset, the job lifecycle, escrow hold / release / refund, fees, deposits and withdrawals with admin approval (duplicate transaction IDs, double approval, held payouts), **near-me search** (radius, coverage, distances without leaking coordinates), rentals, purchases, delivery prices, invoice numbers, late fees, chat, privacy, admin disputes and cascading delete, uploads, AI fallback — against a real MongoDB |
+| AI service (36) | `cd ai-service && pytest` | Stemming, held-out classifier accuracy, urgency, scoring properties (nearer ranks higher), API contract, **JS ↔ Python parity** |
+| App (57) | `cd mobile && flutter test` | Models and formatting; **every screen rendered at phone and desktop size** against a fake backend to catch layout overflows; hiring, confirming, quoting, approving, deposit, withdrawal and payment-review flows; near-me filters, the area picker and profile location |
 
 GitHub Actions runs all three on every push (`.github/workflows/ci.yml`).
 

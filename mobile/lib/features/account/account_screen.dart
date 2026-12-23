@@ -105,6 +105,7 @@ class AccountScreen extends StatelessWidget {
                     Wrap(spacing: 6, runSpacing: 6, children: [
                       Pill(roleLabels[user.role] ?? user.role, tone: Tone.brand),
                       if (user.city.isNotEmpty) Pill(user.city, icon: AppIcons.pin),
+                      if (user.isClient && user.ratingCount > 0) Pill('${user.rating.toStringAsFixed(1)} (${user.ratingCount})', icon: AppIcons.starFill, tone: Tone.warning),
                     ]),
                   ]),
                 ),

@@ -18,7 +18,7 @@ message; AI-ranked quotes with reasons; **hire with wallet (escrow) or cash**; *
 stages** (hired → on the way → working → finished) reported by the technician; work report
 with photos; **client confirmation** releases the payment, with an automatic window after
 which the technician may close the job; cancel before work starts (refund, no penalty);
-technician withdrawal (refund, job reopens); ratings and reviews; activity log; search,
+technician withdrawal (refund, job reopens); ratings and reviews both ways (client and technician); activity log; search,
 filters and sorting; contact details only after hire; technicians never see competitors'
 prices.
 
@@ -61,7 +61,7 @@ and dark themes, first-launch introduction. Wide windows: a public marketing sit
 page with a live AI estimate box, directories, how it works, help, terms, privacy) and a
 sidebar web app for every role, two-pane messages, addresses for jobs, tools and technicians.
 
-**Engineering** — 92 backend tests (real MongoDB), 34 AI tests, 43 app tests (every screen
+**Engineering** — 129 backend tests (real MongoDB), 36 AI tests, 57 app tests (every screen
 rendered at phone and desktop size), GitHub Actions CI, Dockerfiles and docker-compose,
 Windows scripts that keep dependencies in sync and detect old data, rich demo seed,
 analyzer-clean Flutter code.
@@ -79,7 +79,9 @@ analyzer-clean Flutter code.
 - **Maps** — the map picker needs internet for OpenStreetMap tiles and distances are straight
   lines, not driving routes. Areas cover 10 cities; elsewhere users pick a spot on the map.
 - **File storage** — uploads live on the backend's disk (`backend/uploads`); production would
-  use object storage.
+  use object storage. Identity photos are in a private folder there, but not encrypted.
+- **Payouts** — a payout can't run twice, but if the server stops in the moment between closing
+  a job and crediting the wallet, the credit is missing and an admin has to add it by hand.
 - **Scale** — recommendation scores every active technician per request (fine for thousands).
 - **Languages** — English only; prices in rupees.
 

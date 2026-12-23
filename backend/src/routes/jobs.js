@@ -65,11 +65,16 @@ function present(job, user, distance) {
   json.bidCount = json.bids.filter((b) => b.status !== 'withdrawn').length;
   if (!isClient && user.role !== 'admin') {
     json.bids = json.bids.filter((b) => sameId(b.technician, user._id));
-    // The activity log mentions every quote: keep only this technician's own.
-    const QUOTE_EVENTS = ['bid', 'bid_withdrawn', 'request_declined', 'technician_withdrew'];
-    json.history = json.history.filter((h) => !QUOTE_EVENTS.includes(h.event) || sameId(h.by, user._id));
+    // The activity log mentions every quote and what the hired technician
+    // thought of the client: keep only this technician's own.
+    const PRIVATE_EVENTS = ['bid', 'bid_withdrawn', 'request_declined', 'technician_withdrew', 'client_rated'];
+    json.history = json.history.filter((h) => !PRIVATE_EVENTS.includes(h.event) || sameId(h.by, user._id));
   }
-  if (!isClient && !isAssigned && user.role !== 'admin') delete json.payment;
+  if (!isClient && !isAssigned && user.role !== 'admin') {
+    delete json.payment;
+    delete json.clientRating;
+    delete json.clientReview;
+  }
   json.autoCompleteAt = jobs.autoCompleteAt(job);
   return json;
 }
@@ -509,36 +514,20 @@ router.post(
   }
 );
 
+// After completion: the client reviews the technician, or the hired
+// technician reviews the client.
 router.post(
   '/:id/rate',
   authRequired,
-  requireRole('client'),
+  requireRole('client', 'technician'),
   [
     body('rating').isInt({ min: 1, max: 5 }).withMessage('Rating must be 1–5 stars').toInt(),
     body('review').optional().isString().isLength({ max: 1000 }).withMessage('Review is too long (max 1000 characters)')
   ],
   validate,
   async (req, res) => {
-    const { rating, review } = req.body;
     const job = await loadJob(req.params.id);
-    if (!sameId(job.client, req.user._id)) throw forbidden('Not your job');
-    if (job.status !== 'completed') throw badRequest('You can rate a job once it is completed');
-    if (job.rating) throw conflict('You already rated this job');
-
-    job.rating = rating;
-    job.review = (review || '').trim();
-    job.log('rated', req.user._id, `${rating}★`);
-    await job.save();
-
-    const tech = await User.findById(job.assignedTechnician);
-    if (tech) {
-      const total = tech.rating * tech.ratingCount + rating;
-      tech.ratingCount += 1;
-      tech.rating = Math.round((total / tech.ratingCount) * 100) / 100;
-      await tech.save();
-      await notify(tech._id, 'review', `New ${rating}★ review`, job.review || job.title, { jobId: job._id });
-      realtime.emit(tech._id, 'job:rated', { jobId: job._id, title: job.title, rating, review: job.review });
-    }
+    await jobs.review(job, req.user, req.body.rating, (req.body.review || '').trim());
     await respond(res, job, req.user);
   }
 );

@@ -89,14 +89,19 @@ class _QuoteFormState extends State<QuoteForm> {
   }
 }
 
-/// Asks the client for a star rating and an optional review.
-Future<Json?> showRateSheet(BuildContext context, {required String name}) {
+/// Asks for a star rating and an optional review.
+Future<Json?> showRateSheet(
+  BuildContext context, {
+  required String name,
+  String subtitle = 'Your review helps other customers choose.',
+  String hint = 'How did it go? Was the work good, on time, fairly priced?',
+}) {
   var stars = 0;
   final review = TextEditingController();
   return showAppSheet<Json>(
     context,
     title: 'Rate $name',
-    subtitle: 'Your review helps other customers choose.',
+    subtitle: subtitle,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Center(child: Stars(stars.toDouble(), size: 40, onChanged: (v) => setState(() => stars = v))),
@@ -107,7 +112,7 @@ Future<Json?> showRateSheet(BuildContext context, {required String name}) {
         Gap.h20,
         Field(
             label: 'Write a review',
-            hint: 'How did it go? Was the work good, on time, fairly priced?',
+            hint: hint,
             controller: review,
             maxLines: 4,
             minLines: 3,
@@ -174,7 +179,8 @@ class JobTimeline extends StatelessWidget {
         'completed' => ('Completed and paid', AppIcons.success, Tone.success),
         'cancelled' => ('Cancelled', AppIcons.close, Tone.danger),
         'technician_withdrew' => ('Technician withdrew', AppIcons.swap, Tone.warning),
-        'rated' => ('Review left', AppIcons.starFill, Tone.warning),
+        'rated' => ('Client left a review', AppIcons.starFill, Tone.warning),
+        'client_rated' => ('Technician left a review', AppIcons.starFill, Tone.warning),
         _ => (humanize(event), AppIcons.circle, Tone.neutral),
       };
 

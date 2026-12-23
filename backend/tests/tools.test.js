@@ -81,7 +81,7 @@ describe('tools & rental requests', () => {
     await renter.api('post', `/api/tools/${tool._id}/rent`).send({}).expect(400); // no days
 
     const start = tomorrow();
-    const end = new Date(Date.now() + 4 * 24 * 3600 * 1000).toISOString();
+    const end = new Date(new Date(start).getTime() + 3 * 24 * 3600 * 1000).toISOString();
     const req1 = await renter.api('post', `/api/tools/${tool._id}/rent`).send({ startDate: start, endDate: end, fulfillment: 'delivery', deliveryAddress: 'House 9, Model Town' });
     expect(req1.status).toBe(201);
     expect(req1.body).toMatchObject({ status: 'requested', days: 3, totalCost: 2400, deliveryFee: 200, deposit: 5000, fulfillment: 'delivery' });
