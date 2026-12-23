@@ -148,6 +148,18 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
     if (res != null) await _act(() => Api.post('$_path/rate', res), done: 'Thanks for your review');
   }
 
+  Future<void> _skipReview(Job job) async {
+    final name = job.client.firstName;
+    final ok = await confirm(
+      context,
+      title: 'Skip reviewing $name?',
+      message: 'You will see what $name wrote, but you cannot review them for this job afterwards.',
+      confirmLabel: 'Skip',
+      icon: AppIcons.star,
+    );
+    if (ok) await _act(() => Api.post('$_path/skip-review'), done: 'Review skipped');
+  }
+
   Future<void> _finish() async {
     final report = await showDoneSheet(context);
     if (report == null) return;
@@ -586,14 +598,15 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
           }(),
       };
     }
-    return card(
-      Tone.success,
-      AppIcons.success,
-      'Job completed',
-      '${job.payment.released ? '${money(job.payment.net)} was added to your wallet.' : 'Nice work. The client paid in cash.'}'
-      '${job.clientRating == null ? ' How was ${job.client.firstName} as a client?' : ''}',
-      [if (job.clientRating == null) Btn('Rate ${job.client.firstName}', icon: AppIcons.star, onPressed: _busy ? null : () => _rateClient(job))],
-    );
+    final client = job.client.firstName;
+    final paid = job.payment.released ? '${money(job.payment.net)} was added to your wallet.' : 'Nice work. The client paid in cash.';
+    final rate = Btn('Rate $client', icon: AppIcons.star, onPressed: _busy ? null : () => _rateClient(job));
+    if (job.reviewWaiting) {
+      return card(Tone.brand, AppIcons.starFill, '$client left you a review', '$paid Review $client, or skip, to read what they said.',
+          [rate, Btn('Skip', kind: BtnKind.outline, onPressed: _busy ? null : () => _skipReview(job))]);
+    }
+    if (job.canReviewClient) return card(Tone.success, AppIcons.success, 'Job completed', '$paid How was $client as a client?', [rate]);
+    return card(Tone.success, AppIcons.success, 'Job completed', job.rating == null ? '$paid You can review $client once they have reviewed you.' : paid);
   }
 
   /// The client's list of quotes: AI-ranked when available.

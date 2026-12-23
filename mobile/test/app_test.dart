@@ -417,35 +417,57 @@ void main() {
       expect(sent, contains('POST /api/jobs/j2/done'));
     });
 
-    testWidgets('technician reviews the client after the job is completed', (tester) async {
+    testWidgets('technician reads the client review after reviewing back or skipping', (tester) async {
       final j4 = fakeJobs.firstWhere((j) => j['_id'] == 'j4');
+      final original = {...j4};
       addTearDown(() => j4
-        ..remove('clientRating')
-        ..remove('clientReview'));
-      await pumpApp(tester, role: 'technician');
-      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
+        ..clear()
+        ..addAll(original));
+      Future<void> open(String role, Json state) async {
+        j4
+          ..clear()
+          ..addAll({...original, ...state});
+        await pumpApp(tester, role: role);
+        navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
+        await settle(tester);
+      }
+
+      // The client has not reviewed yet: nothing to do.
+      await open('technician', {'rating': null, 'review': ''});
+      expect(find.textContaining('once they have reviewed you'), findsOneWidget);
+      expect(find.text('Rate Sara'), findsNothing);
+
+      // They have: rate or skip, and the review itself stays closed.
+      await open('technician', {'rating': null, 'review': '', 'technicianReview': 'waiting'});
+      expect(find.text('Sara left you a review'), findsOneWidget);
+      expect(find.text('Client review'), findsNothing);
+      await tapOn(tester, find.text('Skip'));
+      expect(find.text('Skip reviewing Sara?'), findsOneWidget);
+      await tester.tap(find.text('Skip').last);
       await settle(tester);
-      expect(find.text('Client review'), findsOneWidget); // what the client said about them
-      await tapOn(tester, find.text('Rate Sara').first);
+      expect(sent, contains('POST /api/jobs/j4/skip-review'));
+
+      await open('technician', {'rating': null, 'review': '', 'technicianReview': 'waiting'});
+      await tapOn(tester, find.text('Rate Sara'));
       await tester.tap(find.bySemanticsLabel('4 stars'));
       await settle(tester);
       await tester.enterText(find.byType(TextFormField).last, 'Clear about the problem and paid on time.');
       await tapOn(tester, find.text('Submit review'));
-      expect(sent, contains('POST /api/jobs/j4/rate'));
       expect(sentBodies['POST /api/jobs/j4/rate'], {'rating': 4, 'review': 'Clear about the problem and paid on time.'});
 
-      // Reviewed: the button is gone and the review shows, for the client too.
-      j4.addAll({'clientRating': 4, 'clientReview': 'Clear about the problem and paid on time.'});
-      await pumpApp(tester, role: 'technician');
-      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
-      await settle(tester);
+      // Skipped: the client review shows and there is no way back.
+      await open('technician', {'technicianReview': 'skipped'});
+      expect(find.text('Client review'), findsOneWidget);
       expect(find.text('Rate Sara'), findsNothing);
+
+      // Reviewed: both sides see both reviews.
+      const done = {'clientRating': 4, 'clientReview': 'Clear about the problem and paid on time.', 'technicianReview': 'done'};
+      await open('technician', done);
+      expect(find.text('Client review'), findsOneWidget);
       expect(find.text('Your review of Sara'), findsOneWidget);
-      await pumpApp(tester, role: 'client');
-      navigatorKey.currentState!.push(MaterialPageRoute(builder: (_) => const JobDetailScreen(jobId: 'j4')));
-      await settle(tester);
+      expect(find.text('Rate Sara'), findsNothing);
+      await open('client', done);
       expect(find.text('Technician review'), findsOneWidget);
-      expect(find.text('"Clear about the problem and paid on time."'), findsOneWidget);
     });
 
     testWidgets('technician sends a quote', (tester) async {

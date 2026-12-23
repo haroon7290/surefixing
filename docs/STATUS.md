@@ -18,7 +18,7 @@ message; AI-ranked quotes with reasons; **hire with wallet (escrow) or cash**; *
 stages** (hired → on the way → working → finished) reported by the technician; work report
 with photos; **client confirmation** releases the payment, with an automatic window after
 which the technician may close the job; cancel before work starts (refund, no penalty);
-technician withdrawal (refund, job reopens); ratings and reviews both ways (client and technician); activity log; search,
+technician withdrawal (refund, job reopens); ratings and reviews both ways (the client first; the technician reads it after reviewing back or skipping); activity log; search,
 filters and sorting; contact details only after hire; technicians never see competitors'
 prices.
 

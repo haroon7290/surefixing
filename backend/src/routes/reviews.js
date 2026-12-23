@@ -4,7 +4,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Job = require('../models/Job');
 const { optionalAuth } = require('../middleware/auth');
-const { paginate, setTotal, notFound } = require('../utils/http');
+const { paginate, setTotal, sameId, notFound } = require('../utils/http');
 
 const router = express.Router();
 
@@ -13,9 +13,16 @@ function techId(req) {
   return new mongoose.Types.ObjectId(req.params.id);
 }
 
-router.get('/technician/:id', optionalAuth, async (req, res) => {
-  const id = techId(req);
+// Reviews to show for a technician. Looking at their own profile, they don't
+// see the ones they still have to answer (see services/jobs.js, review).
+function reviewsOf(id, viewer) {
   const filter = { assignedTechnician: id, rating: { $ne: null } };
+  if (sameId(viewer, id)) filter.technicianReview = { $ne: 'waiting' };
+  return filter;
+}
+
+router.get('/technician/:id', optionalAuth, async (req, res) => {
+  const filter = reviewsOf(techId(req), req.user);
   const { limit, skip } = paginate(req, { defaultLimit: 50 });
   const [jobs, total] = await Promise.all([
     Job.find(filter)
@@ -42,9 +49,8 @@ router.get('/technician/:id', optionalAuth, async (req, res) => {
 });
 
 router.get('/technician/:id/summary', optionalAuth, async (req, res) => {
-  const id = techId(req);
   const rows = await Job.aggregate([
-    { $match: { assignedTechnician: id, rating: { $ne: null } } },
+    { $match: reviewsOf(techId(req), req.user) },
     { $group: { _id: '$rating', n: { $sum: 1 } } }
   ]);
   const distribution = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };

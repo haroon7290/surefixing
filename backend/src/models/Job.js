@@ -75,7 +75,10 @@ const jobSchema = new mongoose.Schema(
     completedAt: { type: Date, default: null },
     cancelledAt: { type: Date, default: null },
     cancelReason: { type: String, default: '' },
-    // After completion each side may review the other, once.
+    // After completion the client reviews the technician, then the technician
+    // may review the client. Until they do, or skip it, what the client wrote
+    // is kept from them. '' = no client review yet (or one from before this).
+    technicianReview: { type: String, enum: ['', 'waiting', 'done', 'skipped'], default: '' },
     rating: { type: Number, default: null }, // the client about the technician
     review: { type: String, default: '' },
     clientRating: { type: Number, default: null }, // the technician about the client
