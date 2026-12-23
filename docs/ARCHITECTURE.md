@@ -92,7 +92,7 @@ erDiagram
 | Model | Notable fields |
 |---|---|
 | **User** | role (client/technician/supplier/admin), status (active/suspended), kycStatus, avatar, city, address (private), bio · **geo** (GeoJSON point, 2dsphere index, never sent to anyone else), area (neighbourhood shown publicly) · technician profile: headline, skills[], hourlyRate, experienceYears, isAvailable, portfolio[], serviceRadiusKm (how far they travel, default 15) · stats: rating, ratingCount, jobsCompleted, jobsAssigned, avgResponseMinutes · **walletBalance** · favoriteTechnicians[], favoriteTools[] · password-reset code hash, expiry and attempt counter |
-| **Job** | **number** (SF-1001…, from an atomic counter; searchable), client, title, description, category, budget, city, location, **geo** + area (where the work is; defaults to the client's saved location), urgency, preferredDate, images[], **status** (pending / in_progress / completed / cancelled), **stage** (hired / on_the_way / working / done), requestedTechnician + requestDeclined, assignedTechnician, agreedPrice, bids[] {technician, amount, etaDays, message, status}, history[] {event, note, by, at}, completionNote, completionImages[], **payment**, rating, review, clientRating, clientReview |
+| **Job** | **number** (SF-1001…, from an atomic counter; searchable), client, title, description, category, budget, city, location, **geo** + area (where the work is; defaults to the client's saved location), urgency, preferredDate, images[], **status** (pending / in_progress / completed / cancelled), **stage** (hired / on_the_way / working / done), requestedTechnician + requestDeclined, assignedTechnician, agreedPrice, bids[] {technician, amount, etaDays, message, status}, history[] {event, note, by, at}, completionNote, completionImages[], **payment**, rating, review, clientRating, clientReview, technicianReview (waiting / done / skipped) |
 | **Payment** (embedded) | method (wallet / cash), status (none / held / released / refunded / cash_due / cash_paid), amount, deposit, fee, net |
 | **WalletRequest** | user, kind (deposit / withdrawal), amount, status (pending / approved / rejected / cancelled), deposit: companyAccount + sentTo snapshot, transactionId (normalised key for duplicate checks), proofImage · withdrawal: payout {method, provider, accountTitle, accountNumber} · adminNote, reference, reviewedBy, reviewedAt |
 | **PaymentAccount** | kind (bank / mobile_wallet), provider, accountTitle, accountNumber, iban, instructions, active |
@@ -253,7 +253,8 @@ Lists accept `?page=&limit=` and return a plain array with the total in `X-Total
 | POST | `/jobs/:id/complete` 🔒 | Client any time · technician after the auto-confirm window · admin |
 | POST | `/jobs/:id/cancel` 🔒 | Client while pending or before work starts · admin any time `{reason}` |
 | POST | `/jobs/:id/withdraw` 🔒 hired technician | Before work starts: refund, job reopens `{reason}` |
-| POST | `/jobs/:id/rate` 🔒 client or hired technician | `{rating 1–5, review?}` once each, after completion: the client reviews the technician, the technician reviews the client |
+| POST | `/jobs/:id/rate` 🔒 client or hired technician | `{rating 1–5, review?}` once each, after completion: the client first, then the technician. The technician sees the client's review only after reviewing back or skipping |
+| POST | `/jobs/:id/skip-review` 🔒 hired technician | reads the client's review without leaving one (final) |
 
 ### Tools and rentals
 

@@ -118,7 +118,7 @@ async function complete(job, actor, note = '') {
 
   const paid = job.payment.status === 'released' ? ` ${job.payment.net} was added to your wallet.` : '';
   if (!sameId(actor._id, job.assignedTechnician)) {
-    await tell(job, [job.assignedTechnician], 'Job completed', `"${job.title}" was confirmed as complete.${paid} How was the client? Leave a review.`);
+    await tell(job, [job.assignedTechnician], 'Job completed', `"${job.title}" was confirmed as complete.${paid}`);
   }
   if (!sameId(actor._id, job.client)) {
     await tell(job, [job.client], 'Job completed', `"${job.title}" is complete. How did it go? Leave a review.`);
@@ -192,25 +192,59 @@ function addRating(userId, stars) {
   ]);
 }
 
-// Once a job is completed the client reviews the technician and the
-// technician reviews the client: once each, in either order.
+// Once a job is completed the client reviews the technician. Only then can
+// the technician review the client or skip it, and only after that do they
+// see what the client wrote, so it can't influence their own review.
 async function review(job, author, stars, text = '') {
   const byClient = sameId(job.client, author._id);
   if (!byClient && !sameId(job.assignedTechnician, author._id)) throw forbidden('Not your job');
   if (job.status !== 'completed') throw badRequest('You can leave a review once the job is completed');
-  const [ratingField, reviewField, event] = byClient ? ['rating', 'review', 'rated'] : ['clientRating', 'clientReview', 'client_rated'];
-  if (job[ratingField]) throw conflict('You already reviewed this job');
 
-  job[ratingField] = stars;
-  job[reviewField] = text;
-  job.log(event, author._id, `${stars}★`);
-  await wallet.saveIf(job, { status: 'completed', [ratingField]: null });
+  if (byClient) {
+    if (job.rating) throw conflict('You already reviewed this job');
+    job.rating = stars;
+    job.review = text;
+    job.technicianReview = job.clientRating ? 'done' : 'waiting';
+    job.log('rated', author._id, `${stars}★`);
+    await wallet.saveIf(job, { status: 'completed', rating: null });
+    await addRating(job.assignedTechnician, stars);
+    // Says that there is a review, not what is in it.
+    await notify(job.assignedTechnician, 'review', `${author.name} left you a review`, `Review them back, or skip, to read what they said about "${job.title}".`, {
+      jobId: job._id
+    });
+    realtime.emit(job.assignedTechnician, 'job:rated', { jobId: job._id, title: job.title });
+    return job;
+  }
 
-  const about = byClient ? job.assignedTechnician : job.client;
-  await addRating(about, stars);
-  await notify(about, 'review', `New ${stars}★ review`, text || job.title, { jobId: job._id });
-  realtime.emit(about, 'job:rated', { jobId: job._id, title: job.title, rating: stars, review: text });
+  const before = answerable(job);
+  job.clientRating = stars;
+  job.clientReview = text;
+  job.technicianReview = 'done';
+  job.log('client_rated', author._id, `${stars}★`);
+  await wallet.saveIf(job, before);
+  await addRating(job.client, stars);
+  await notify(job.client, 'review', `New ${stars}★ review`, text || job.title, { jobId: job._id });
+  realtime.emit(job.client, 'job:rated', { jobId: job._id, title: job.title });
   return job;
+}
+
+// The technician would rather not review the client. This is final: they can
+// read the client's review now, so they can't answer it with one of their own.
+async function skipReview(job, technician) {
+  if (!sameId(job.assignedTechnician, technician._id)) throw forbidden('Not your job');
+  const before = answerable(job);
+  job.technicianReview = 'skipped';
+  await wallet.saveIf(job, before);
+  return job;
+}
+
+// Checks that it is the technician's turn, and returns what must still be
+// true in the database when their answer is saved.
+function answerable(job) {
+  if (!job.rating) throw badRequest('You can review the client once they have reviewed you');
+  if (job.clientRating) throw conflict('You already reviewed this job');
+  if (job.technicianReview === 'skipped') throw conflict('You skipped the review for this job');
+  return { status: 'completed', clientRating: null, technicianReview: job.technicianReview || { $in: ['', null] } };
 }
 
 const isOpenMarketJob = (job) => job.status === 'pending' && !job.requestedTechnician;
@@ -288,6 +322,7 @@ module.exports = {
   cancel,
   withdraw,
   review,
+  skipReview,
   isOpenMarketJob,
   announce,
   similarity,

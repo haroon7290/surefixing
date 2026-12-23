@@ -74,6 +74,13 @@ function present(job, user, distance) {
     delete json.payment;
     delete json.clientRating;
     delete json.clientReview;
+    delete json.technicianReview;
+  }
+  if (isAssigned && json.technicianReview === 'waiting') {
+    // There is a review, but they don't get to read it yet.
+    json.rating = null;
+    json.review = '';
+    json.history.filter((h) => h.event === 'rated').forEach((h) => (h.note = ''));
   }
   json.autoCompleteAt = jobs.autoCompleteAt(job);
   return json;
@@ -514,8 +521,8 @@ router.post(
   }
 );
 
-// After completion: the client reviews the technician, or the hired
-// technician reviews the client.
+// After completion: the client reviews the technician, then the hired
+// technician reviews the client (or skips it, below).
 router.post(
   '/:id/rate',
   authRequired,
@@ -531,5 +538,11 @@ router.post(
     await respond(res, job, req.user);
   }
 );
+
+router.post('/:id/skip-review', authRequired, requireRole('technician'), async (req, res) => {
+  const job = await loadJob(req.params.id);
+  await jobs.skipReview(job, req.user);
+  await respond(res, job, req.user);
+});
 
 module.exports = router;

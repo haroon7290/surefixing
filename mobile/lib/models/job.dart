@@ -117,6 +117,10 @@ class Job {
   final String review;
   final int? clientRating; // the technician about the client
   final String clientReview;
+
+  /// waiting (the client left a review; the technician reads it after
+  /// answering) | done | skipped | '' (nothing to answer yet, or an old job).
+  final String technicianReview;
   final DateTime? createdAt;
 
   const Job({
@@ -155,6 +159,7 @@ class Job {
     this.review = '',
     this.clientRating,
     this.clientReview = '',
+    this.technicianReview = '',
     this.createdAt,
   });
 
@@ -162,6 +167,11 @@ class Job {
   bool get inProgress => status == 'in_progress';
   bool get completed => status == 'completed';
   bool get cancelled => status == 'cancelled';
+  /// The client left a review that the technician can't read yet.
+  bool get reviewWaiting => technicianReview == 'waiting';
+
+  /// The client went first; now the technician may review them.
+  bool get canReviewClient => completed && clientRating == null && (reviewWaiting || (rating != null && technicianReview != 'skipped'));
   bool get isDirectRequest => requestedTechnician != null;
 
   /// "SF-1024" — quote it to support, search for it anywhere.
@@ -231,6 +241,7 @@ class Job {
       review: str(j['review']),
       clientRating: j['clientRating'] == null ? null : integer(j['clientRating']),
       clientReview: str(j['clientReview']),
+      technicianReview: str(j['technicianReview']),
       createdAt: date(j['createdAt']),
     );
   }
